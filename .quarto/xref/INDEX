@@ -1,0 +1,52 @@
+{
+  "index.qmd": {
+    "index.html": "fb2e2066"
+  },
+  "01-representation.qmd": {
+    "01-representation.html": "41234d29",
+    "01-representation-revealjs.html": "382f8b22"
+  },
+  "02-spectral.qmd": {
+    "02-spectral.html": "c8c8dd9c",
+    "02-spectral-revealjs.html": "c0d273e3"
+  },
+  "03-svd.qmd": {
+    "03-svd.html": "5cf224ba",
+    "03-svd-revealjs.html": "1e1683e7"
+  },
+  "04-pca.qmd": {
+    "04-pca.html": "9de9a136",
+    "04-pca-revealjs.html": "0f05cba9"
+  },
+  "05-probability.qmd": {
+    "05-probability.html": "20dfbab2",
+    "05-probability-revealjs.html": "8676367c"
+  },
+  "06-mle.qmd": {
+    "06-mle.html": "2256fed1",
+    "06-mle-revealjs.html": "7016a017"
+  },
+  "07-regression.qmd": {
+    "07-regression.html": "478da45d",
+    "07-regression-revealjs.html": "243eb2bd"
+  },
+  "08-process.qmd": {
+    "08-process.html": "48956126",
+    "08-process-revealjs.html": "ec7efcfb"
+  },
+  "notebooks.qmd": {
+    "notebooks.html": "e099dd9f"
+  },
+  "plan.qmd": {
+    "plan.html": "bc90a316"
+  },
+  "questions.qmd": {
+    "questions.html": "d1c9e4c8"
+  },
+  "references.qmd": {
+    "references.html": "2e6197ba"
+  },
+  "slides.qmd": {
+    "slides.html": "2371a209"
+  }
+}

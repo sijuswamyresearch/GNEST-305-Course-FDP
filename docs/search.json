@@ -1,0 +1,1171 @@
+[
+  {
+    "objectID": "slides.html",
+    "href": "slides.html",
+    "title": "Slide decks",
+    "section": "",
+    "text": "One deck per chapter, generated from the same source as the chapter page. Open a deck and use:\n\nArrow keys to move, S for the speaker view (facilitator notes appear there), B for the chalkboard, F for full screen, O for the slide overview, ? for all shortcuts.\nAdd ?print-pdf to a deck’s address and use the browser’s Print to PDF to make handouts.\n\n\n\n\nDay\nDeck\nChapter page\n\n\n\n\n4\n1 · Data as matrices\nread\n\n\n4\n2 · Spectral decomposition\nread\n\n\n4\n3 · Singular value decomposition\nread\n\n\n4\n4 · Principal component analysis\nread\n\n\n5\n5 · Probability and Bayes\nread\n\n\n5\n6 · Maximum likelihood\nread\n\n\n5\n7 · Correlation and regression\nread\n\n\n5\n8 · Data science process\nread\n\n\n\n\n\n\n\n\n Back to top",
+    "crumbs": [
+      "Session plan",
+      "Resources",
+      "Slide decks"
+    ]
+  },
+  {
+    "objectID": "questions.html",
+    "href": "questions.html",
+    "title": "Question bank",
+    "section": "",
+    "text": "Style follows the course scheme: Part A, 3 marks each; Part B, 9 marks each. Answer keys are collapsed.",
+    "crumbs": [
+      "Session plan",
+      "Resources",
+      "Question bank"
+    ]
+  },
+  {
+    "objectID": "questions.html#module-2-matrix-decomposition-and-pca",
+    "href": "questions.html#module-2-matrix-decomposition-and-pca",
+    "title": "Question bank",
+    "section": "Module 2: matrix decomposition and PCA",
+    "text": "Module 2: matrix decomposition and PCA\nPart A\n\nState the spectral theorem for a real symmetric matrix.\nFind the singular values of \\(\\begin{bmatrix}1&2\\\\2&4\\end{bmatrix}\\).\nWhat is the relation between the singular values of \\(X_c\\) and the variances along principal components?\nWhy must features be standardised before PCA if they have different units?\n\n\n\n\n\n\n\nAnswer key\n\n\n\n\n\n\n\\(A=Q\\Lambda Q^T\\) with real eigenvalues and orthonormal eigenvectors. 2. \\(\\sigma=5\\) and \\(0\\) (exercise). 3. \\(\\lambda_i=\\sigma_i^2/(n-1)\\). 4. Otherwise the largest-scale feature dominates the variance and PC1 reflects units.\n\n\n\n\nPart B\n\nFind the SVD of \\(\\begin{bmatrix}3&0\\\\4&5\\end{bmatrix}\\). Hence write its best rank-1 approximation and the error in Frobenius norm. (9)\nPerform PCA by hand on \\((1,1),(2,3),(3,2),(4,4)\\): covariance, eigenvalues, first component, variance explained, and the 1-D projections. (9)\n\n\n\n\n\n\n\nAnswer key\n\n\n\n\n\n\n\\(\\sigma=3\\sqrt5,\\sqrt5\\); \\(u,v\\) as in the chapter solution; \\(A_1=\\sigma_1u_1v_1^T\\); error \\(=\\sigma_2=\\sqrt5\\) (Frobenius error equals the discarded singular value). 6. \\(S=\\frac13\\begin{bmatrix}5&4\\\\4&5\\end{bmatrix}\\), \\(\\lambda=3,\\frac13\\), PC1 \\(=\\frac1{\\sqrt2}(1,1)\\), 90% explained; scores on PC1 for the four points: \\(-2.12,\\ 0,\\ 0,\\ 2.12\\) (centred coordinates \\((-3,0,0,3)/\\sqrt2\\)).",
+    "crumbs": [
+      "Session plan",
+      "Resources",
+      "Question bank"
+    ]
+  },
+  {
+    "objectID": "questions.html#module-3-probability-and-statistics",
+    "href": "questions.html#module-3-probability-and-statistics",
+    "title": "Question bank",
+    "section": "Module 3: probability and statistics",
+    "text": "Module 3: probability and statistics\nPart A\n\nState Bayes’ theorem and name each term.\nA coin shows 7 heads in 10 tosses. Find the MLE of \\(p\\).\nDefine Pearson’s correlation and give its range.\nWhy is the MLE of a Gaussian variance biased, and how is it corrected?\n\n\n\n\n\n\n\nAnswer key\n\n\n\n\n\n\nPosterior = likelihood × prior / evidence. 2. \\(0.7\\). 3. \\(r=S_{xy}/\\sqrt{S_{xx}S_{yy}}\\in[-1,1]\\). 4. It divides by \\(n\\) and uses \\(\\bar x\\) in place of \\(\\mu\\), which underestimates spread; divide by \\(n-1\\).\n\n\n\n\nPart B\n\n1% prevalence, 99% sensitivity, 5% false positives. Find \\(P(D\\mid+)\\) and explain the result. Find the probability after a second independent positive test. (9)\nDerive the least squares line and fit it to \\(x=1..5\\), \\(y=(2,4,5,4,5)\\). Give \\(r\\) and \\(R^2\\). (9)\n\n\n\n\n\n\n\nAnswer key\n\n\n\n\n\n\n\\(1/6\\), then about \\(0.80\\); base-rate explanation. 6. Derivation as in chapter 7; \\(\\hat y=2.2+0.6x\\), \\(r=0.775\\), \\(R^2=0.6\\).",
+    "crumbs": [
+      "Session plan",
+      "Resources",
+      "Question bank"
+    ]
+  },
+  {
+    "objectID": "questions.html#module-4-data-science",
+    "href": "questions.html#module-4-data-science",
+    "title": "Question bank",
+    "section": "Module 4: data science",
+    "text": "Module 4: data science\n\n(Part A) List the five steps of the data science process.\n(Part A) What is data leakage and how is it avoided?\n(Part B) Describe how you would build and evaluate a model to predict house prices, covering all five steps. (9)\n\n\n\n\n\n\n\nAnswer key\n\n\n\n\n\n\nProblem, data, model, evaluation, communication. 2. Information from the test set influencing training (for example, scaling on all data); split first and keep preprocessing inside a pipeline. 3. Marks for metric and baseline, cleaning and exploration, train/test split, cross-validation, residual check, plain-language report.",
+    "crumbs": [
+      "Session plan",
+      "Resources",
+      "Question bank"
+    ]
+  },
+  {
+    "objectID": "notebooks.html",
+    "href": "notebooks.html",
+    "title": "Colab notebooks",
+    "section": "",
+    "text": "Four standalone notebooks for the hands-on sessions. They run in Google Colab with no installation, and each ends with exercises.\nDownload the files: 01, 02, 03, 04.",
+    "crumbs": [
+      "Session plan",
+      "Resources",
+      "Colab notebooks"
+    ]
+  },
+  {
+    "objectID": "notebooks.html#suggested-lab-flow",
+    "href": "notebooks.html#suggested-lab-flow",
+    "title": "Colab notebooks",
+    "section": "Suggested lab flow",
+    "text": "Suggested lab flow\n\nParticipants open the notebook and run it top to bottom (10 minutes).\nFacilitator pauses at each section; participants change one input and predict the output.\nParticipants complete the “Your turn” exercises in pairs and compare answers with the chapter solutions.",
+    "crumbs": [
+      "Session plan",
+      "Resources",
+      "Colab notebooks"
+    ]
+  },
+  {
+    "objectID": "08-process.html",
+    "href": "08-process.html",
+    "title": "8 · The data science process",
+    "section": "",
+    "text": "Data science turns a question into a decision using data. The method is a loop, not a line: you will go back when the data surprise you.\n\n\n\n\n\n\n\n\nStep\nQuestion\nOutput\n\n\n\n\n1 Problem\nWhat decision, what counts as success?\nA metric and a baseline to beat\n\n\n2 Data\nWhat do we have, is it clean, what is missing?\nA tidy table and a summary\n\n\n3 Model\nWhich method fits the question?\nA fitted model\n\n\n4 Evaluation\nHow well does it work on data it has not seen?\nTest-set metric and diagnostics\n\n\n5 Communication\nWhat should the decision-maker do?\nA plain-language report\n\n\n\nStatistics and machine learning. Statistics asks what we can infer about a population and how sure we are (estimates, intervals, tests). Machine learning asks how well we can predict on new data. Data science uses both: MLE and regression from Day 5 are statistical models that are also ML models, and PCA from Day 4 is a pre-processing tool.\nBig data is characterised by volume, velocity and variety. The mathematics is the same, but data may not fit in memory, so storage and distributed computation become part of the process.",
+    "crumbs": [
+      "Session plan",
+      "Day 5 · Uncertainty and relationship",
+      "8 · The data science process"
+    ]
+  },
+  {
+    "objectID": "08-process.html#first-principle",
+    "href": "08-process.html#first-principle",
+    "title": "8 · The data science process",
+    "section": "",
+    "text": "Data science turns a question into a decision using data. The method is a loop, not a line: you will go back when the data surprise you.\n\n\n\n\n\n\n\n\nStep\nQuestion\nOutput\n\n\n\n\n1 Problem\nWhat decision, what counts as success?\nA metric and a baseline to beat\n\n\n2 Data\nWhat do we have, is it clean, what is missing?\nA tidy table and a summary\n\n\n3 Model\nWhich method fits the question?\nA fitted model\n\n\n4 Evaluation\nHow well does it work on data it has not seen?\nTest-set metric and diagnostics\n\n\n5 Communication\nWhat should the decision-maker do?\nA plain-language report\n\n\n\nStatistics and machine learning. Statistics asks what we can infer about a population and how sure we are (estimates, intervals, tests). Machine learning asks how well we can predict on new data. Data science uses both: MLE and regression from Day 5 are statistical models that are also ML models, and PCA from Day 4 is a pre-processing tool.\nBig data is characterised by volume, velocity and variety. The mathematics is the same, but data may not fit in memory, so storage and distributed computation become part of the process.",
+    "crumbs": [
+      "Session plan",
+      "Day 5 · Uncertainty and relationship",
+      "8 · The data science process"
+    ]
+  },
+  {
+    "objectID": "08-process.html#rules-that-prevent-most-failures",
+    "href": "08-process.html#rules-that-prevent-most-failures",
+    "title": "8 · The data science process",
+    "section": "Rules that prevent most failures",
+    "text": "Rules that prevent most failures\n\nAlways have a baseline. “Predict the average” tells you whether the model learned anything.\nSplit before anything that learns from data. Fitting a scaler or PCA on the full data before splitting is leakage: the test set has influenced training.\nChoose models with cross-validation on the training set, then touch the test set once.\nLook at residuals, not only a single score.",
+    "crumbs": [
+      "Session plan",
+      "Day 5 · Uncertainty and relationship",
+      "8 · The data science process"
+    ]
+  },
+  {
+    "objectID": "08-process.html#worked-pipeline-diabetes-progression",
+    "href": "08-process.html#worked-pipeline-diabetes-progression",
+    "title": "8 · The data science process",
+    "section": "Worked pipeline: diabetes progression",
+    "text": "Worked pipeline: diabetes progression\nPredict a disease-progression score one year after baseline from 10 baseline measurements (442 patients; the variables in scikit-learn’s copy are already centred and scaled).\n\nimport numpy as np, pandas as pd, matplotlib.pyplot as plt\nfrom sklearn.datasets import load_diabetes\nfrom sklearn.model_selection import train_test_split, cross_val_score\nfrom sklearn.dummy import DummyRegressor\nfrom sklearn.linear_model import LinearRegression\nfrom sklearn.decomposition import PCA\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.metrics import mean_squared_error, r2_score\nd = load_diabetes(as_frame=True); df = d.frame\nprint(df.shape, \"| missing values:\", int(df.isna().sum().sum()))\nprint(df.corr()[\"target\"].drop(\"target\").sort_values().round(2).to_string())\n\n(442, 11) | missing values: 0\ns3    -0.39\nsex    0.04\ns2     0.17\nage    0.19\ns1     0.21\ns6     0.38\ns4     0.43\nbp     0.44\ns5     0.57\nbmi    0.59\n\n\n\nX, y = d.data, d.target\nXtr, Xte, ytr, yte = train_test_split(X, y, test_size=.25, random_state=0)\nmodels = {\"baseline (mean)\": DummyRegressor(), \"linear regression\": LinearRegression()}\nfor k in [2, 4, 8]:\n    models[f\"PCA({k}) + regression\"] = make_pipeline(StandardScaler(), PCA(k), LinearRegression())\ncv = {nm: -cross_val_score(m, Xtr, ytr, cv=5, scoring=\"neg_root_mean_squared_error\").mean() for nm, m in models.items()}\nprint(pd.Series(cv, name=\"CV RMSE on training data\").round(2).to_string())\n\nbaseline (mean)        79.11\nlinear regression      54.94\nPCA(2) + regression    63.29\nPCA(4) + regression    54.86\nPCA(8) + regression    54.77\n\n\nBecause the scaler and PCA are inside the pipeline, cross-validation refits them inside each fold, so there is no leakage.\n\nbest = models[\"linear regression\"].fit(Xtr, ytr); p = best.predict(Xte)\nprint(f\"test RMSE {mean_squared_error(yte, p)**.5:.1f} | test R^2 {r2_score(yte, p):.2f}\")\nplt.scatter(p, yte - p); plt.axhline(0, c=\"k\"); plt.xlabel(\"predicted\"); plt.ylabel(\"residual\"); plt.show()\nprint(pd.Series(best.coef_, index=X.columns).round(1).sort_values().to_string())\n\ntest RMSE 56.4 | test R^2 0.36\n\n\n\n\n\n\n\n\nFigure 1: Residuals of the linear model on the test set should show no pattern.\n\n\n\n\n\ns1    -560.2\nsex   -208.7\nage    -43.3\ns3      -8.9\ns6      28.3\ns4     135.9\ns2     261.4\nbp     302.9\nbmi    593.4\ns5     703.2\n\n\nCommunication, in plain words. The model explains roughly a third of the variation in progression on unseen patients, with a typical error of about 55 points on a scale of 25 to 346. It beats the baseline, so BMI and blood pressure carry real signal, but it is not accurate enough for individual clinical decisions. Do not read large coefficients on s1 and s2 as separate effects: those two variables are strongly correlated, so their individual coefficients are unstable.\n\n\n\n\n\n\nFacilitator note\n\n\n\nShow the leakage mistake once, deliberately: scale and PCA on all of X, then cross-validate, and compare. On this dataset the difference is small, but make the point that it is a procedure error whatever the numbers show. Ask groups to write the one-paragraph report before they see ours.",
+    "crumbs": [
+      "Session plan",
+      "Day 5 · Uncertainty and relationship",
+      "8 · The data science process"
+    ]
+  },
+  {
+    "objectID": "08-process.html#exercises",
+    "href": "08-process.html#exercises",
+    "title": "8 · The data science process",
+    "section": "Exercises",
+    "text": "Exercises\n\nExercise 1 Add Ridge regression to the comparison and choose alpha by cross-validation.\n\n\n\n\n\n\n\nSolution\n\n\n\n\n\nfrom sklearn.linear_model import RidgeCV\nr = RidgeCV(alphas=np.logspace(-3, 2, 20)).fit(Xtr, ytr)\nprint(r.alpha_, mean_squared_error(yte, r.predict(Xte))**.5)\n\n\n\n\nExercise 2 Apply the five steps to load_breast_cancer with LogisticRegression. Which metric would you report, and why is accuracy alone not enough?\n\n\n\n\n\n\n\nSolution\n\n\n\n\n\nReport a confusion matrix plus recall for the malignant class. A missed cancer is far costlier than a false alarm, so overall accuracy can hide the error that matters.",
+    "crumbs": [
+      "Session plan",
+      "Day 5 · Uncertainty and relationship",
+      "8 · The data science process"
+    ]
+  },
+  {
+    "objectID": "08-process-revealjs.html#todays-question",
+    "href": "08-process-revealjs.html#todays-question",
+    "title": "8 · The data science process",
+    "section": "Today’s question",
+    "text": "Today’s question\nHow do we get from a question to a decision, and avoid fooling ourselves on the way?"
+  },
+  {
+    "objectID": "08-process-revealjs.html#first-principle",
+    "href": "08-process-revealjs.html#first-principle",
+    "title": "8 · The data science process",
+    "section": "First principle",
+    "text": "First principle\nData science turns a question into a decision using data. The method is a loop, not a line: you will go back when the data surprise you.\n\n\n\n\n\n\n\n\nStep\nQuestion\nOutput\n\n\n\n\n1 Problem\nWhat decision, what counts as success?\nA metric and a baseline to beat\n\n\n2 Data\nWhat do we have, is it clean, what is missing?\nA tidy table and a summary\n\n\n3 Model\nWhich method fits the question?\nA fitted model\n\n\n4 Evaluation\nHow well does it work on data it has not seen?\nTest-set metric and diagnostics\n\n\n5 Communication\nWhat should the decision-maker do?\nA plain-language report\n\n\n\nStatistics and machine learning. Statistics asks what we can infer about a population and how sure we are (estimates, intervals, tests). Machine learning asks how well we can predict on new data. Data science uses both: MLE and regression from Day 5 are statistical models that are also ML models, and PCA from Day 4 is a pre-processing tool.\nBig data is characterised by volume, velocity and variety. The mathematics is the same, but data may not fit in memory, so storage and distributed computation become part of the process."
+  },
+  {
+    "objectID": "08-process-revealjs.html#rules-that-prevent-most-failures",
+    "href": "08-process-revealjs.html#rules-that-prevent-most-failures",
+    "title": "8 · The data science process",
+    "section": "Rules that prevent most failures",
+    "text": "Rules that prevent most failures\n\nAlways have a baseline. “Predict the average” tells you whether the model learned anything.\nSplit before anything that learns from data. Fitting a scaler or PCA on the full data before splitting is leakage: the test set has influenced training.\nChoose models with cross-validation on the training set, then touch the test set once.\nLook at residuals, not only a single score."
+  },
+  {
+    "objectID": "08-process-revealjs.html#worked-pipeline-diabetes-progression",
+    "href": "08-process-revealjs.html#worked-pipeline-diabetes-progression",
+    "title": "8 · The data science process",
+    "section": "Worked pipeline: diabetes progression",
+    "text": "Worked pipeline: diabetes progression\nPredict a disease-progression score one year after baseline from 10 baseline measurements (442 patients; the variables in scikit-learn’s copy are already centred and scaled)."
+  },
+  {
+    "objectID": "08-process-revealjs.html#exercises",
+    "href": "08-process-revealjs.html#exercises",
+    "title": "8 · The data science process",
+    "section": "Exercises",
+    "text": "Exercises\n\nExercise 1 Add Ridge regression to the comparison and choose alpha by cross-validation.\n\n\n\n\n\n\n\n\nSolution\n\n\nfrom sklearn.linear_model import RidgeCV\nr = RidgeCV(alphas=np.logspace(-3, 2, 20)).fit(Xtr, ytr)\nprint(r.alpha_, mean_squared_error(yte, r.predict(Xte))**.5)"
+  },
+  {
+    "objectID": "08-process-revealjs.html#recap-the-five-threads",
+    "href": "08-process-revealjs.html#recap-the-five-threads",
+    "title": "8 · The data science process",
+    "section": "Recap: the five threads",
+    "text": "Recap: the five threads\n\n\n\n\n\n\n\n\nThread\nTool\nRole in the process\n\n\n\n\nRepresentation\nSVD, PCA\nPre-processing, compression\n\n\nUncertainty\nBayes, MLE\nEstimating and updating models\n\n\nRelationship\nCorrelation, least squares\nA first model and a baseline\n\n\nProcess\nSplit, cross-validate, report\nKeeps the result honest\n\n\nPractice\nColab notebooks\nLearning by doing"
+  },
+  {
+    "objectID": "08-process-revealjs.html#key-takeaways",
+    "href": "08-process-revealjs.html#key-takeaways",
+    "title": "8 · The data science process",
+    "section": "Key takeaways",
+    "text": "Key takeaways\n\nProblem, data, model, evaluation, communication, and loop back.\nAlways compare with a naive baseline.\nSplit first; keep preprocessing inside the pipeline to avoid leakage.\nChoose with cross-validation, touch the test set once, and report in plain words."
+  },
+  {
+    "objectID": "08-process-revealjs.html#check-yourself",
+    "href": "08-process-revealjs.html#check-yourself",
+    "title": "8 · The data science process",
+    "section": "Check yourself",
+    "text": "Check yourself\nYou standardise all the data and then split into train and test. What went wrong?\n\nLeakage: test-set information influenced the scaler. Split first and fit preprocessing inside a pipeline."
+  },
+  {
+    "objectID": "06-mle.html",
+    "href": "06-mle.html",
+    "title": "6 · Maximum likelihood estimation",
+    "section": "",
+    "text": "A model has an unknown parameter \\(\\theta\\) (a coin’s bias, a mean, a rate). Given data, some values of \\(\\theta\\) make the data more probable than others. Maximum likelihood picks the value under which the observed data were most probable.\n\nDefinition 1 (Likelihood and MLE) For independent observations \\(x_1,\\dots,x_n\\) with density or mass function \\(f(x;\\theta)\\), the likelihood is \\(L(\\theta)=\\prod_if(x_i;\\theta)\\) and the log-likelihood is \\(\\ell(\\theta)=\\sum_i\\log f(x_i;\\theta)\\). The MLE is \\(\\hat\\theta=\\arg\\max_\\theta\\ell(\\theta)\\).\n\nLogs turn products into sums and do not change the maximiser, since log is increasing. Note that the likelihood is a function of \\(\\theta\\) for fixed data; it is not a probability distribution over \\(\\theta\\).\nRecipe: write \\(\\ell(\\theta)\\), set \\(\\ell'(\\theta)=0\\), check it is a maximum.\n\nExample 1 (Bernoulli: \\(k\\) successes in \\(n\\) trials) \\(\\ell(p)=k\\ln p+(n-k)\\ln(1-p)\\), so \\(\\ell'(p)=\\frac kp-\\frac{n-k}{1-p}=0\\) gives \\(\\hat p=k/n\\). For 7 heads in 10 tosses, \\(\\hat p=0.7\\).\n\n\nExample 2 (Gaussian) For \\(N(\\mu,\\sigma^2)\\), \\(\\ell=-\\frac n2\\ln(2\\pi\\sigma^2)-\\frac1{2\\sigma^2}\\sum(x_i-\\mu)^2\\). Setting \\(\\partial\\ell/\\partial\\mu=0\\) gives \\(\\hat\\mu=\\bar x\\). Setting \\(\\partial\\ell/\\partial\\sigma^2=0\\) then gives \\[\\hat\\sigma^2=\\frac1n\\sum(x_i-\\bar x)^2.\\]\n\n\nTheorem 1 (The Gaussian variance MLE is biased) \\(E[\\hat\\sigma^2]=\\frac{n-1}n\\sigma^2\\). Dividing by \\(n-1\\) instead of \\(n\\) gives an unbiased estimator. The bias vanishes as \\(n\\to\\infty\\).",
+    "crumbs": [
+      "Session plan",
+      "Day 5 · Uncertainty and relationship",
+      "6 · Maximum likelihood estimation"
+    ]
+  },
+  {
+    "objectID": "06-mle.html#first-principle",
+    "href": "06-mle.html#first-principle",
+    "title": "6 · Maximum likelihood estimation",
+    "section": "",
+    "text": "A model has an unknown parameter \\(\\theta\\) (a coin’s bias, a mean, a rate). Given data, some values of \\(\\theta\\) make the data more probable than others. Maximum likelihood picks the value under which the observed data were most probable.\n\nDefinition 1 (Likelihood and MLE) For independent observations \\(x_1,\\dots,x_n\\) with density or mass function \\(f(x;\\theta)\\), the likelihood is \\(L(\\theta)=\\prod_if(x_i;\\theta)\\) and the log-likelihood is \\(\\ell(\\theta)=\\sum_i\\log f(x_i;\\theta)\\). The MLE is \\(\\hat\\theta=\\arg\\max_\\theta\\ell(\\theta)\\).\n\nLogs turn products into sums and do not change the maximiser, since log is increasing. Note that the likelihood is a function of \\(\\theta\\) for fixed data; it is not a probability distribution over \\(\\theta\\).\nRecipe: write \\(\\ell(\\theta)\\), set \\(\\ell'(\\theta)=0\\), check it is a maximum.\n\nExample 1 (Bernoulli: \\(k\\) successes in \\(n\\) trials) \\(\\ell(p)=k\\ln p+(n-k)\\ln(1-p)\\), so \\(\\ell'(p)=\\frac kp-\\frac{n-k}{1-p}=0\\) gives \\(\\hat p=k/n\\). For 7 heads in 10 tosses, \\(\\hat p=0.7\\).\n\n\nExample 2 (Gaussian) For \\(N(\\mu,\\sigma^2)\\), \\(\\ell=-\\frac n2\\ln(2\\pi\\sigma^2)-\\frac1{2\\sigma^2}\\sum(x_i-\\mu)^2\\). Setting \\(\\partial\\ell/\\partial\\mu=0\\) gives \\(\\hat\\mu=\\bar x\\). Setting \\(\\partial\\ell/\\partial\\sigma^2=0\\) then gives \\[\\hat\\sigma^2=\\frac1n\\sum(x_i-\\bar x)^2.\\]\n\n\nTheorem 1 (The Gaussian variance MLE is biased) \\(E[\\hat\\sigma^2]=\\frac{n-1}n\\sigma^2\\). Dividing by \\(n-1\\) instead of \\(n\\) gives an unbiased estimator. The bias vanishes as \\(n\\to\\infty\\).",
+    "crumbs": [
+      "Session plan",
+      "Day 5 · Uncertainty and relationship",
+      "6 · Maximum likelihood estimation"
+    ]
+  },
+  {
+    "objectID": "06-mle.html#general-properties-stated-not-proved",
+    "href": "06-mle.html#general-properties-stated-not-proved",
+    "title": "6 · Maximum likelihood estimation",
+    "section": "General properties (stated, not proved)",
+    "text": "General properties (stated, not proved)\nUnder regularity conditions the MLE is consistent (\\(\\hat\\theta\\to\\theta\\) as \\(n\\) grows), asymptotically normal, and asymptotically efficient. It is not always unbiased, and for small samples it can be poor.\n\nimport numpy as np, matplotlib.pyplot as plt\nfrom scipy import stats, optimize\nrng = np.random.default_rng(0)\nk, n = 7, 10\ngrid = np.linspace(.01, .99, 197)\nll = k*np.log(grid) + (n-k)*np.log(1-grid)\nprint(\"grid maximiser:\", grid[ll.argmax()], \"| analytic k/n:\", k/n)\n\ngrid maximiser: 0.7000000000000001 | analytic k/n: 0.7\n\n\n\nplt.plot(grid, ll); plt.axvline(k/n, c=\"k\", ls=\"--\"); plt.xlabel(\"p\"); plt.ylabel(\"log-likelihood\"); plt.show()\n\n\n\n\n\n\n\nFigure 1: Log-likelihood for 7 heads in 10 tosses; the peak is at p = 0.7.\n\n\n\n\n\nWhen no closed form exists, maximise numerically (minimise the negative log-likelihood):\n\ndata = rng.normal(5, 2, 200)                      # true mu = 5, sigma = 2\nnll = lambda t: -stats.norm.logpdf(data, t[0], np.exp(t[1])).sum()   # t = (mu, log sigma)\nres = optimize.minimize(nll, [0., 0.])\nprint(\"closed form:\", data.mean().round(4), data.std(ddof=0).round(4))\nprint(\"numerical  :\", res.x[0].round(4), np.exp(res.x[1]).round(4))\n\nv0 = [rng.normal(0, 2, 5).var(ddof=0) for _ in range(50_000)]\nv1 = [rng.normal(0, 2, 5).var(ddof=1) for _ in range(50_000)]\nprint(\"n=5, true variance 4 | MLE averages\", np.mean(v0).round(3), \"(theory 3.2) | n-1 version\", np.mean(v1).round(3))\n\nclosed form: 5.0305 1.9224\nnumerical  : 5.0305 1.9224\nn=5, true variance 4 | MLE averages 3.21 (theory 3.2) | n-1 version 4.013",
+    "crumbs": [
+      "Session plan",
+      "Day 5 · Uncertainty and relationship",
+      "6 · Maximum likelihood estimation"
+    ]
+  },
+  {
+    "objectID": "06-mle.html#link-to-bayes",
+    "href": "06-mle.html#link-to-bayes",
+    "title": "6 · Maximum likelihood estimation",
+    "section": "Link to Bayes",
+    "text": "Link to Bayes\nIf you multiply the likelihood by a prior and maximise, you get the MAP estimate. With a flat prior, MAP equals MLE. MLE ignores prior knowledge; that is its strength (no prior needed) and its weakness (with 3 heads in 3 tosses it says \\(\\hat p=1\\)).\n\n\n\n\n\n\nFacilitator note\n\n\n\nAsk students to guess the MLE for the coin before deriving it; they always say \\(k/n\\), and the derivation then confirms intuition rather than imposing a formula. Students often write the likelihood as a probability of \\(\\theta\\). Correct this explicitly. For the bias result, the simulation is more convincing than the algebra.",
+    "crumbs": [
+      "Session plan",
+      "Day 5 · Uncertainty and relationship",
+      "6 · Maximum likelihood estimation"
+    ]
+  },
+  {
+    "objectID": "06-mle.html#exercises",
+    "href": "06-mle.html#exercises",
+    "title": "6 · Maximum likelihood estimation",
+    "section": "Exercises",
+    "text": "Exercises\n\nExercise 1 Find the MLE of \\(\\lambda\\) for Poisson data \\(x_1,\\dots,x_n\\).\n\n\n\n\n\n\n\nSolution\n\n\n\n\n\n\\(\\ell=\\sum(x_i\\ln\\lambda-\\lambda-\\ln x_i!)\\), \\(\\ell'=\\frac{\\sum x_i}\\lambda-n=0\\), so \\(\\hat\\lambda=\\bar x\\).\n\n\n\n\nExercise 2 For Exponential data with density \\(\\lambda e^{-\\lambda x}\\), find \\(\\hat\\lambda\\).\n\n\n\n\n\n\n\nSolution\n\n\n\n\n\n\\(\\ell=n\\ln\\lambda-\\lambda\\sum x_i\\), so \\(\\hat\\lambda=n/\\sum x_i=1/\\bar x\\).\n\n\n\n\nExercise 3 You toss a coin 3 times and see 3 heads. What is \\(\\hat p\\)? Is it a sensible final answer?\n\n\n\n\n\n\n\nSolution\n\n\n\n\n\n\\(\\hat p=1\\). It is the maximiser, but claiming the coin can never land tails from 3 tosses is unreasonable. A prior (Bayesian estimate) would temper it.",
+    "crumbs": [
+      "Session plan",
+      "Day 5 · Uncertainty and relationship",
+      "6 · Maximum likelihood estimation"
+    ]
+  },
+  {
+    "objectID": "06-mle-revealjs.html#todays-question",
+    "href": "06-mle-revealjs.html#todays-question",
+    "title": "6 · Maximum likelihood estimation",
+    "section": "Today’s question",
+    "text": "Today’s question\nGiven the data, which parameter value would have made them most probable?"
+  },
+  {
+    "objectID": "06-mle-revealjs.html#where-you-will-see-it",
+    "href": "06-mle-revealjs.html#where-you-will-see-it",
+    "title": "6 · Maximum likelihood estimation",
+    "section": "Where you will see it",
+    "text": "Where you will see it\n\nLogistic regression and neural networks are trained by minimising the negative log-likelihood (cross-entropy).\nGaussian noise turns least squares into maximum likelihood (chapter 7)."
+  },
+  {
+    "objectID": "06-mle-revealjs.html#first-principle",
+    "href": "06-mle-revealjs.html#first-principle",
+    "title": "6 · Maximum likelihood estimation",
+    "section": "First principle",
+    "text": "First principle\nA model has an unknown parameter \\(\\theta\\) (a coin’s bias, a mean, a rate). Given data, some values of \\(\\theta\\) make the data more probable than others. Maximum likelihood picks the value under which the observed data were most probable."
+  },
+  {
+    "objectID": "06-mle-revealjs.html#general-properties-stated-not-proved",
+    "href": "06-mle-revealjs.html#general-properties-stated-not-proved",
+    "title": "6 · Maximum likelihood estimation",
+    "section": "General properties (stated, not proved)",
+    "text": "General properties (stated, not proved)\nUnder regularity conditions the MLE is consistent (\\(\\hat\\theta\\to\\theta\\) as \\(n\\) grows), asymptotically normal, and asymptotically efficient. It is not always unbiased, and for small samples it can be poor."
+  },
+  {
+    "objectID": "06-mle-revealjs.html#link-to-bayes",
+    "href": "06-mle-revealjs.html#link-to-bayes",
+    "title": "6 · Maximum likelihood estimation",
+    "section": "Link to Bayes",
+    "text": "Link to Bayes\nIf you multiply the likelihood by a prior and maximise, you get the MAP estimate. With a flat prior, MAP equals MLE. MLE ignores prior knowledge; that is its strength (no prior needed) and its weakness (with 3 heads in 3 tosses it says \\(\\hat p=1\\)).\n\nAsk students to guess the MLE for the coin before deriving it; they always say \\(k/n\\), and the derivation then confirms intuition rather than imposing a formula. Students often write the likelihood as a probability of \\(\\theta\\). Correct this explicitly. For the bias result, the simulation is more convincing than the algebra."
+  },
+  {
+    "objectID": "06-mle-revealjs.html#exercises",
+    "href": "06-mle-revealjs.html#exercises",
+    "title": "6 · Maximum likelihood estimation",
+    "section": "Exercises",
+    "text": "Exercises\n\nExercise 1 Find the MLE of \\(\\lambda\\) for Poisson data \\(x_1,\\dots,x_n\\).\n\n\n\n\n\n\n\n\nSolution\n\n\n\\(\\ell=\\sum(x_i\\ln\\lambda-\\lambda-\\ln x_i!)\\), \\(\\ell'=\\frac{\\sum x_i}\\lambda-n=0\\), so \\(\\hat\\lambda=\\bar x\\)."
+  },
+  {
+    "objectID": "06-mle-revealjs.html#key-takeaways",
+    "href": "06-mle-revealjs.html#key-takeaways",
+    "title": "6 · Maximum likelihood estimation",
+    "section": "Key takeaways",
+    "text": "Key takeaways\n\nLikelihood: a function of the parameter, for fixed data.\nRecipe: write \\(\\ell(\\theta)\\), set \\(\\ell'(\\theta)=0\\), check it is a maximum.\nBernoulli: \\(\\hat p=k/n\\). Gaussian: \\(\\hat\\mu=\\bar x\\), \\(\\hat\\sigma^2=\\frac1n\\sum(x_i-\\bar x)^2\\).\nThe Gaussian variance MLE is biased by a factor \\((n-1)/n\\)."
+  },
+  {
+    "objectID": "06-mle-revealjs.html#check-yourself",
+    "href": "06-mle-revealjs.html#check-yourself",
+    "title": "6 · Maximum likelihood estimation",
+    "section": "Check yourself",
+    "text": "Check yourself\n4 heads in 5 tosses. What is the MLE of \\(p\\)?\n\n\\(\\hat p=4/5=0.8\\)."
+  },
+  {
+    "objectID": "04-pca.html",
+    "href": "04-pca.html",
+    "title": "4 · Principal component analysis",
+    "section": "",
+    "text": "High-dimensional data often vary a lot along a few directions and little along the rest. PCA finds those directions so that we can keep the informative ones. “Informative” here means “has large variance”, which is an assumption, not a law.\nTake centred data \\(X_c\\) (\\(n\\times d\\), each column has mean 0). For a unit vector \\(w\\), the projected values \\(X_cw\\) have variance \\(w^TSw\\), where \\(S=\\frac1{n-1}X_c^TX_c\\) is the covariance matrix.\n\nTheorem 1 (First principal component) The unit vector maximising \\(w^TSw\\) is an eigenvector of \\(S\\) with the largest eigenvalue \\(\\lambda_1\\), and the maximum variance is \\(\\lambda_1\\). The next component maximises variance among directions orthogonal to the first, and so on.\n\n\nProof. Maximise \\(w^TSw-\\lambda(w^Tw-1)\\) (Lagrange multiplier for \\(\\|w\\|=1\\)). Setting the gradient to zero gives \\(Sw=\\lambda w\\). At such a \\(w\\), \\(w^TSw=\\lambda w^Tw=\\lambda\\), so the largest value is the largest eigenvalue. Orthogonality of later components follows from the spectral theorem (chapter 2).",
+    "crumbs": [
+      "Session plan",
+      "Day 4 · Representation",
+      "4 · Principal component analysis"
+    ]
+  },
+  {
+    "objectID": "04-pca.html#first-principle",
+    "href": "04-pca.html#first-principle",
+    "title": "4 · Principal component analysis",
+    "section": "",
+    "text": "High-dimensional data often vary a lot along a few directions and little along the rest. PCA finds those directions so that we can keep the informative ones. “Informative” here means “has large variance”, which is an assumption, not a law.\nTake centred data \\(X_c\\) (\\(n\\times d\\), each column has mean 0). For a unit vector \\(w\\), the projected values \\(X_cw\\) have variance \\(w^TSw\\), where \\(S=\\frac1{n-1}X_c^TX_c\\) is the covariance matrix.\n\nTheorem 1 (First principal component) The unit vector maximising \\(w^TSw\\) is an eigenvector of \\(S\\) with the largest eigenvalue \\(\\lambda_1\\), and the maximum variance is \\(\\lambda_1\\). The next component maximises variance among directions orthogonal to the first, and so on.\n\n\nProof. Maximise \\(w^TSw-\\lambda(w^Tw-1)\\) (Lagrange multiplier for \\(\\|w\\|=1\\)). Setting the gradient to zero gives \\(Sw=\\lambda w\\). At such a \\(w\\), \\(w^TSw=\\lambda w^Tw=\\lambda\\), so the largest value is the largest eigenvalue. Orthogonality of later components follows from the spectral theorem (chapter 2).",
+    "crumbs": [
+      "Session plan",
+      "Day 4 · Representation",
+      "4 · Principal component analysis"
+    ]
+  },
+  {
+    "objectID": "04-pca.html#pca-is-the-svd-of-centred-data",
+    "href": "04-pca.html#pca-is-the-svd-of-centred-data",
+    "title": "4 · Principal component analysis",
+    "section": "PCA is the SVD of centred data",
+    "text": "PCA is the SVD of centred data\nIf \\(X_c=U\\Sigma V^T\\) then \\(S=V\\frac{\\Sigma^2}{n-1}V^T\\). So the principal directions are the columns of \\(V\\), the variances are \\(\\lambda_i=\\sigma_i^2/(n-1)\\), and the scores (coordinates in the new basis) are \\(X_cV=U\\Sigma\\).\n\\[\\text{explained variance ratio}_i=\\frac{\\lambda_i}{\\sum_j\\lambda_j}.\\]\nKeeping \\(k\\) components, the mean squared reconstruction error is the sum of the discarded variances (this is Eckart–Young again).",
+    "crumbs": [
+      "Session plan",
+      "Day 4 · Representation",
+      "4 · Principal component analysis"
+    ]
+  },
+  {
+    "objectID": "04-pca.html#algorithm",
+    "href": "04-pca.html#algorithm",
+    "title": "4 · Principal component analysis",
+    "section": "Algorithm",
+    "text": "Algorithm\n\nCentre each column (and divide by its standard deviation if the units differ).\nCompute the SVD of the centred matrix, or the eigendecomposition of \\(S\\).\nChoose \\(k\\) from the explained variance (for example, enough to reach 90% to 95%) or a scree plot.\nProject: \\(Z=X_cV_k\\). Reconstruct: \\(\\hat X=ZV_k^T+\\text{mean}\\).\n\n\nExample 1 (By hand) Points \\((1,1),(2,3),(3,2),(4,4)\\). Mean \\((2.5,2.5)\\). Centred: \\((-1.5,-1.5),(-.5,.5),(.5,-.5),(1.5,1.5)\\). Then \\(S=\\frac13\\begin{bmatrix}5&4\\\\4&5\\end{bmatrix}\\) with eigenvalues \\(\\frac13(9)=3\\) and \\(\\frac13(1)=\\frac13\\). PC1 is \\(\\tfrac1{\\sqrt2}(1,1)\\) and explains \\(3/(3+\\tfrac13)=90\\%\\) of the variance.\n\n\nimport numpy as np, matplotlib.pyplot as plt\nnp.set_printoptions(precision=4, suppress=True)\nP = np.array([[1,1],[2,3],[3,2],[4,4.]])\nPc = P - P.mean(axis=0)\nS = Pc.T @ Pc / (len(P) - 1)\nlam, W = np.linalg.eigh(S)\nprint(\"S =\\n\", S); print(\"eigenvalues:\", lam[::-1], \"| PC1 share:\", lam.max() / lam.sum())\nprint(\"PC1 direction:\", W[:, -1])\n\nS =\n [[1.6667 1.3333]\n [1.3333 1.6667]]\neigenvalues: [3.     0.3333] | PC1 share: 0.8999999999999999\nPC1 direction: [0.7071 0.7071]",
+    "crumbs": [
+      "Session plan",
+      "Day 4 · Representation",
+      "4 · Principal component analysis"
+    ]
+  },
+  {
+    "objectID": "04-pca.html#on-a-real-dataset-iris",
+    "href": "04-pca.html#on-a-real-dataset-iris",
+    "title": "4 · Principal component analysis",
+    "section": "On a real dataset: Iris",
+    "text": "On a real dataset: Iris\n\nfrom sklearn.datasets import load_iris\nfrom sklearn.decomposition import PCA\niris = load_iris(); X, y = iris.data, iris.target\nXc = X - X.mean(axis=0)\nS = Xc.T @ Xc / (len(X) - 1)\nlam, W = np.linalg.eigh(S); o = lam.argsort()[::-1]; lam, W = lam[o], W[:, o]\nratio = lam / lam.sum()\nU, s, Vt = np.linalg.svd(Xc, full_matrices=False)\npca = PCA().fit(X)\nprint(\"eigen route :\", ratio)\nprint(\"SVD route   :\", s**2 / (len(X) - 1) / lam.sum())\nprint(\"scikit-learn:\", pca.explained_variance_ratio_)\nprint(\"directions agree up to sign:\", np.allclose(np.abs(pca.components_), np.abs(W.T)))\nZ = Xc @ W[:, :2]\nfig, ax = plt.subplots(1, 2, figsize=(10, 3.8))\nax[0].scatter(Z[:, 0], Z[:, 1], c=y); ax[0].set_xlabel(\"PC1\"); ax[0].set_ylabel(\"PC2\")\nax[1].bar(range(1, 5), ratio); ax[1].plot(range(1, 5), ratio.cumsum(), \"k-o\"); ax[1].set_xlabel(\"component\")\nplt.show()\n\neigen route : [0.9246 0.0531 0.0171 0.0052]\nSVD route   : [0.9246 0.0531 0.0171 0.0052]\nscikit-learn: [0.9246 0.0531 0.0171 0.0052]\ndirections agree up to sign: True\n\n\n\n\n\n\n\n\nFigure 1: Iris projected on its first two principal components (left) and the scree plot (right).",
+    "crumbs": [
+      "Session plan",
+      "Day 4 · Representation",
+      "4 · Principal component analysis"
+    ]
+  },
+  {
+    "objectID": "04-pca.html#scaling-matters",
+    "href": "04-pca.html#scaling-matters",
+    "title": "4 · Principal component analysis",
+    "section": "Scaling matters",
+    "text": "Scaling matters\n\nfrom sklearn.datasets import load_wine\nfrom sklearn.preprocessing import StandardScaler\nXw = load_wine().data\nraw = PCA(2).fit(Xw); std = PCA(2).fit(StandardScaler().fit_transform(Xw))\nprint(\"raw       :\", raw.explained_variance_ratio_, \"| PC1 loads mostly on feature\", np.abs(raw.components_[0]).argmax())\nprint(\"standardised:\", std.explained_variance_ratio_, \"| PC1 loadings spread over\", (np.abs(std.components_[0]) &gt; .2).sum(), \"features\")\n\nraw       : [0.9981 0.0017] | PC1 loads mostly on feature 12\nstandardised: [0.362  0.1921] | PC1 loadings spread over 9 features\n\n\nWithout standardising, the feature with the largest numeric scale (proline, in the hundreds to thousands) dominates PC1 and PCA merely rediscovers units.",
+    "crumbs": [
+      "Session plan",
+      "Day 4 · Representation",
+      "4 · Principal component analysis"
+    ]
+  },
+  {
+    "objectID": "04-pca.html#limits-of-pca",
+    "href": "04-pca.html#limits-of-pca",
+    "title": "4 · Principal component analysis",
+    "section": "Limits of PCA",
+    "text": "Limits of PCA\n\nIt finds linear structure only.\nLarge variance is not the same as usefulness for a task. A low-variance direction can separate classes perfectly.\nIt is sensitive to outliers because it uses variance.\nComponents are hard to interpret when many features load on each one.\nEigenvector signs are arbitrary; do not compare signs across runs.\n\n\n\n\n\n\n\nFacilitator note\n\n\n\nDo the 4-point example on the board and then show it in code, so the code feels like a check and not magic. Ask: “If I rescale the second column by 1000, what happens to PC1?” The wine example answers it. Link back: PCA is the SVD of centred data, so everything from chapter 3 (truncation, Eckart–Young) applies.",
+    "crumbs": [
+      "Session plan",
+      "Day 4 · Representation",
+      "4 · Principal component analysis"
+    ]
+  },
+  {
+    "objectID": "04-pca.html#exercises",
+    "href": "04-pca.html#exercises",
+    "title": "4 · Principal component analysis",
+    "section": "Exercises",
+    "text": "Exercises\n\nExercise 1 A covariance matrix is \\(S=\\begin{bmatrix}4&2\\\\2&3\\end{bmatrix}\\). Find the variance explained by PC1.\n\n\n\n\n\n\n\nSolution\n\n\n\n\n\nTrace 7, determinant 8, so \\(\\lambda=\\frac{7\\pm\\sqrt{17}}2\\approx5.56,\\,1.44\\). PC1 explains \\(5.56/7\\approx79\\%\\).\n\n\n\n\nExercise 2 Use load_digits to find how many components capture 95% of the variance of the 64 pixel features.\n\n\n\n\n\n\n\nSolution\n\n\n\n\n\nfrom sklearn.datasets import load_digits\nPCA(n_components=0.95).fit(load_digits().data).n_components_\nThis is far fewer than 64 because neighbouring pixels are strongly correlated.",
+    "crumbs": [
+      "Session plan",
+      "Day 4 · Representation",
+      "4 · Principal component analysis"
+    ]
+  },
+  {
+    "objectID": "04-pca-revealjs.html#todays-question",
+    "href": "04-pca-revealjs.html#todays-question",
+    "title": "4 · Principal component analysis",
+    "section": "Today’s question",
+    "text": "Today’s question\nIris flowers have 4 measurements each. Can we see their structure on a 2-D page without losing what matters?"
+  },
+  {
+    "objectID": "04-pca-revealjs.html#where-you-will-see-it",
+    "href": "04-pca-revealjs.html#where-you-will-see-it",
+    "title": "4 · Principal component analysis",
+    "section": "Where you will see it",
+    "text": "Where you will see it\n\nVisualisation of high-dimensional data.\nPre-processing to remove redundant features before a model.\nCompression and denoising.\nEigenfaces: PCA applied to face images."
+  },
+  {
+    "objectID": "04-pca-revealjs.html#first-principle",
+    "href": "04-pca-revealjs.html#first-principle",
+    "title": "4 · Principal component analysis",
+    "section": "First principle",
+    "text": "First principle\nHigh-dimensional data often vary a lot along a few directions and little along the rest. PCA finds those directions so that we can keep the informative ones. “Informative” here means “has large variance”, which is an assumption, not a law.\nTake centred data \\(X_c\\) (\\(n\\times d\\), each column has mean 0). For a unit vector \\(w\\), the projected values \\(X_cw\\) have variance \\(w^TSw\\), where \\(S=\\frac1{n-1}X_c^TX_c\\) is the covariance matrix."
+  },
+  {
+    "objectID": "04-pca-revealjs.html#pca-is-the-svd-of-centred-data",
+    "href": "04-pca-revealjs.html#pca-is-the-svd-of-centred-data",
+    "title": "4 · Principal component analysis",
+    "section": "PCA is the SVD of centred data",
+    "text": "PCA is the SVD of centred data\nIf \\(X_c=U\\Sigma V^T\\) then \\(S=V\\frac{\\Sigma^2}{n-1}V^T\\). So the principal directions are the columns of \\(V\\), the variances are \\(\\lambda_i=\\sigma_i^2/(n-1)\\), and the scores (coordinates in the new basis) are \\(X_cV=U\\Sigma\\).\n\\[\\text{explained variance ratio}_i=\\frac{\\lambda_i}{\\sum_j\\lambda_j}.\\]\nKeeping \\(k\\) components, the mean squared reconstruction error is the sum of the discarded variances (this is Eckart–Young again)."
+  },
+  {
+    "objectID": "04-pca-revealjs.html#algorithm",
+    "href": "04-pca-revealjs.html#algorithm",
+    "title": "4 · Principal component analysis",
+    "section": "Algorithm",
+    "text": "Algorithm\n\nCentre each column (and divide by its standard deviation if the units differ).\nCompute the SVD of the centred matrix, or the eigendecomposition of \\(S\\).\nChoose \\(k\\) from the explained variance (for example, enough to reach 90% to 95%) or a scree plot.\nProject: \\(Z=X_cV_k\\). Reconstruct: \\(\\hat X=ZV_k^T+\\text{mean}\\)."
+  },
+  {
+    "objectID": "04-pca-revealjs.html#on-a-real-dataset-iris",
+    "href": "04-pca-revealjs.html#on-a-real-dataset-iris",
+    "title": "4 · Principal component analysis",
+    "section": "On a real dataset: Iris",
+    "text": "On a real dataset: Iris\n\nfrom sklearn.datasets import load_iris\nfrom sklearn.decomposition import PCA\niris = load_iris(); X, y = iris.data, iris.target\nXc = X - X.mean(axis=0)\nS = Xc.T @ Xc / (len(X) - 1)\nlam, W = np.linalg.eigh(S); o = lam.argsort()[::-1]; lam, W = lam[o], W[:, o]\nratio = lam / lam.sum()\nU, s, Vt = np.linalg.svd(Xc, full_matrices=False)\npca = PCA().fit(X)\nprint(\"eigen route :\", ratio)\nprint(\"SVD route   :\", s**2 / (len(X) - 1) / lam.sum())\nprint(\"scikit-learn:\", pca.explained_variance_ratio_)\nprint(\"directions agree up to sign:\", np.allclose(np.abs(pca.components_), np.abs(W.T)))\nZ = Xc @ W[:, :2]\nfig, ax = plt.subplots(1, 2, figsize=(10, 3.8))\nax[0].scatter(Z[:, 0], Z[:, 1], c=y); ax[0].set_xlabel(\"PC1\"); ax[0].set_ylabel(\"PC2\")\nax[1].bar(range(1, 5), ratio); ax[1].plot(range(1, 5), ratio.cumsum(), \"k-o\"); ax[1].set_xlabel(\"component\")\nplt.show()\n\neigen route : [0.9246 0.0531 0.0171 0.0052]\nSVD route   : [0.9246 0.0531 0.0171 0.0052]\nscikit-learn: [0.9246 0.0531 0.0171 0.0052]\ndirections agree up to sign: True\n\n\n\n\n\n\n\n\nFigure 1: Iris projected on its first two principal components (left) and the scree plot (right)."
+  },
+  {
+    "objectID": "04-pca-revealjs.html#scaling-matters",
+    "href": "04-pca-revealjs.html#scaling-matters",
+    "title": "4 · Principal component analysis",
+    "section": "Scaling matters",
+    "text": "Scaling matters\n\nfrom sklearn.datasets import load_wine\nfrom sklearn.preprocessing import StandardScaler\nXw = load_wine().data\nraw = PCA(2).fit(Xw); std = PCA(2).fit(StandardScaler().fit_transform(Xw))\nprint(\"raw       :\", raw.explained_variance_ratio_, \"| PC1 loads mostly on feature\", np.abs(raw.components_[0]).argmax())\nprint(\"standardised:\", std.explained_variance_ratio_, \"| PC1 loadings spread over\", (np.abs(std.components_[0]) &gt; .2).sum(), \"features\")\n\nraw       : [0.9981 0.0017] | PC1 loads mostly on feature 12\nstandardised: [0.362  0.1921] | PC1 loadings spread over 9 features\n\n\nWithout standardising, the feature with the largest numeric scale (proline, in the hundreds to thousands) dominates PC1 and PCA merely rediscovers units."
+  },
+  {
+    "objectID": "04-pca-revealjs.html#limits-of-pca",
+    "href": "04-pca-revealjs.html#limits-of-pca",
+    "title": "4 · Principal component analysis",
+    "section": "Limits of PCA",
+    "text": "Limits of PCA\n\nIt finds linear structure only.\nLarge variance is not the same as usefulness for a task. A low-variance direction can separate classes perfectly.\nIt is sensitive to outliers because it uses variance.\nComponents are hard to interpret when many features load on each one.\nEigenvector signs are arbitrary; do not compare signs across runs.\n\n\nDo the 4-point example on the board and then show it in code, so the code feels like a check and not magic. Ask: “If I rescale the second column by 1000, what happens to PC1?” The wine example answers it. Link back: PCA is the SVD of centred data, so everything from chapter 3 (truncation, Eckart–Young) applies."
+  },
+  {
+    "objectID": "04-pca-revealjs.html#exercises",
+    "href": "04-pca-revealjs.html#exercises",
+    "title": "4 · Principal component analysis",
+    "section": "Exercises",
+    "text": "Exercises\n\nExercise 1 A covariance matrix is \\(S=\\begin{bmatrix}4&2\\\\2&3\\end{bmatrix}\\). Find the variance explained by PC1.\n\n\n\n\n\n\n\n\nSolution\n\n\nTrace 7, determinant 8, so \\(\\lambda=\\frac{7\\pm\\sqrt{17}}2\\approx5.56,\\,1.44\\). PC1 explains \\(5.56/7\\approx79\\%\\)."
+  },
+  {
+    "objectID": "04-pca-revealjs.html#key-takeaways",
+    "href": "04-pca-revealjs.html#key-takeaways",
+    "title": "4 · Principal component analysis",
+    "section": "Key takeaways",
+    "text": "Key takeaways\n\nPCA is the SVD of centred data.\nVariance along component \\(i\\) is \\(\\sigma_i^2/(n-1)\\); the explained ratio is \\(\\lambda_i/\\sum\\lambda_j\\).\nStandardise features that have different units.\nPCA is linear and variance-based; large variance is not the same as usefulness."
+  },
+  {
+    "objectID": "04-pca-revealjs.html#check-yourself",
+    "href": "04-pca-revealjs.html#check-yourself",
+    "title": "4 · Principal component analysis",
+    "section": "Check yourself",
+    "text": "Check yourself\nYour columns are in kilometres, grams and rupees. What do you do before PCA?\n\nStandardise each column, otherwise the largest numeric scale dominates PC1."
+  },
+  {
+    "objectID": "02-spectral.html",
+    "href": "02-spectral.html",
+    "title": "2 · Spectral decomposition",
+    "section": "",
+    "text": "If a matrix only stretches along a few perpendicular directions, then in those directions its action is trivial. Change to that coordinate system, scale, change back. That is \\(A=Q\\Lambda Q^T\\).\n\nTheorem 1 (Spectral theorem) Let \\(A\\) be a real symmetric \\(n\\times n\\) matrix. Then all eigenvalues are real, eigenvectors for different eigenvalues are orthogonal, and \\[A=Q\\Lambda Q^T=\\sum_{i=1}^n\\lambda_i\\,q_iq_i^T,\\qquad Q^TQ=I,\\] where the columns of \\(Q\\) are orthonormal eigenvectors and \\(\\Lambda=\\operatorname{diag}(\\lambda_1,\\dots,\\lambda_n)\\).\n\n\nProof. Two key steps. (i) Real eigenvalues: if \\(Ax=\\lambda x\\) with \\(x\\neq0\\) possibly complex, then \\(\\bar x^TAx=\\lambda\\,\\bar x^Tx\\). The left side equals its own conjugate because \\(A\\) is real symmetric, so it is real, and \\(\\bar x^Tx&gt;0\\), so \\(\\lambda\\) is real. (ii) Orthogonality: if \\(Ax=\\lambda x\\), \\(Ay=\\mu y\\) and \\(\\lambda\\ne\\mu\\), then \\(\\lambda\\,y^Tx=y^TAx=(Ay)^Tx=\\mu\\,y^Tx\\), so \\((\\lambda-\\mu)y^Tx=0\\) and \\(y^Tx=0\\). (The existence of a full orthonormal set when eigenvalues repeat needs one more argument, which we skip.)",
+    "crumbs": [
+      "Session plan",
+      "Day 4 · Representation",
+      "2 · Spectral decomposition"
+    ]
+  },
+  {
+    "objectID": "02-spectral.html#first-principle",
+    "href": "02-spectral.html#first-principle",
+    "title": "2 · Spectral decomposition",
+    "section": "",
+    "text": "If a matrix only stretches along a few perpendicular directions, then in those directions its action is trivial. Change to that coordinate system, scale, change back. That is \\(A=Q\\Lambda Q^T\\).\n\nTheorem 1 (Spectral theorem) Let \\(A\\) be a real symmetric \\(n\\times n\\) matrix. Then all eigenvalues are real, eigenvectors for different eigenvalues are orthogonal, and \\[A=Q\\Lambda Q^T=\\sum_{i=1}^n\\lambda_i\\,q_iq_i^T,\\qquad Q^TQ=I,\\] where the columns of \\(Q\\) are orthonormal eigenvectors and \\(\\Lambda=\\operatorname{diag}(\\lambda_1,\\dots,\\lambda_n)\\).\n\n\nProof. Two key steps. (i) Real eigenvalues: if \\(Ax=\\lambda x\\) with \\(x\\neq0\\) possibly complex, then \\(\\bar x^TAx=\\lambda\\,\\bar x^Tx\\). The left side equals its own conjugate because \\(A\\) is real symmetric, so it is real, and \\(\\bar x^Tx&gt;0\\), so \\(\\lambda\\) is real. (ii) Orthogonality: if \\(Ax=\\lambda x\\), \\(Ay=\\mu y\\) and \\(\\lambda\\ne\\mu\\), then \\(\\lambda\\,y^Tx=y^TAx=(Ay)^Tx=\\mu\\,y^Tx\\), so \\((\\lambda-\\mu)y^Tx=0\\) and \\(y^Tx=0\\). (The existence of a full orthonormal set when eigenvalues repeat needs one more argument, which we skip.)",
+    "crumbs": [
+      "Session plan",
+      "Day 4 · Representation",
+      "2 · Spectral decomposition"
+    ]
+  },
+  {
+    "objectID": "02-spectral.html#why-it-is-useful",
+    "href": "02-spectral.html#why-it-is-useful",
+    "title": "2 · Spectral decomposition",
+    "section": "Why it is useful",
+    "text": "Why it is useful\n\nPowers: \\(A^k=Q\\Lambda^kQ^T\\), so powers cost nothing once you have the decomposition.\nDefiniteness: \\(A\\) is positive definite exactly when all \\(\\lambda_i&gt;0\\). Covariance matrices are symmetric with \\(\\lambda_i\\ge0\\).\nQuadratic forms: \\(x^TAx=\\sum\\lambda_i(q_i^Tx)^2\\), which is the engine behind PCA.\n\n\nExample 1 (A 2×2 by hand) \\(A=\\begin{bmatrix}2&1\\\\1&2\\end{bmatrix}\\). Then \\(\\lambda^2-4\\lambda+3=0\\) gives \\(\\lambda=3,1\\). For \\(\\lambda=3\\), \\((A-3I)v=0\\) gives \\(v=\\tfrac1{\\sqrt2}(1,1)\\). For \\(\\lambda=1\\), \\(v=\\tfrac1{\\sqrt2}(1,-1)\\). So \\[A=3\\cdot\\tfrac12\\begin{bmatrix}1&1\\\\1&1\\end{bmatrix}+1\\cdot\\tfrac12\\begin{bmatrix}1&-1\\\\-1&1\\end{bmatrix}.\\]\n\n\nimport numpy as np\nnp.set_printoptions(precision=4, suppress=True)\nA = np.array([[2.,1.],[1.,2.]])\nlam, Q = np.linalg.eigh(A)           # eigh: for symmetric matrices, ascending eigenvalues\nprint(\"eigenvalues:\", lam); print(Q)\nprint(\"A = Q L Q^T:\", np.allclose(Q @ np.diag(lam) @ Q.T, A))\nprint(\"A^10 two ways:\", np.allclose(np.linalg.matrix_power(A,10), Q @ np.diag(lam**10) @ Q.T))\n# sum of rank-one pieces\nS = sum(l * np.outer(q, q) for l, q in zip(lam, Q.T)); print(\"sum of l*q q^T equals A:\", np.allclose(S, A))\n\neigenvalues: [1. 3.]\n[[-0.7071  0.7071]\n [ 0.7071  0.7071]]\nA = Q L Q^T: True\nA^10 two ways: True\nsum of l*q q^T equals A: True\n\n\n\nExample 2 (A 3×3) \\(A=\\begin{bmatrix}2&0&0\\\\0&3&4\\\\0&4&9\\end{bmatrix}\\) is block diagonal. The 1×1 block gives \\(\\lambda=2\\). The block \\(\\begin{bmatrix}3&4\\\\4&9\\end{bmatrix}\\) has trace 12 and determinant 11, so \\(\\lambda=11,1\\). All eigenvalues are positive, so \\(A\\) is positive definite.\n\n\nB = np.array([[2,0,0],[0,3,4],[0,4,9.]])\nprint(np.linalg.eigvalsh(B))\n\n[ 1.  2. 11.]\n\n\n\n\n\n\n\n\nFacilitator note\n\n\n\nUse eigh (symmetric) rather than eig in teaching code: it returns real, sorted, orthonormal results. Students who use eig on a symmetric matrix get correct but unsorted output and ask why the order differs. Spectral decomposition applies only to symmetric (more generally normal) matrices; for a rectangular matrix, go to the SVD.",
+    "crumbs": [
+      "Session plan",
+      "Day 4 · Representation",
+      "2 · Spectral decomposition"
+    ]
+  },
+  {
+    "objectID": "02-spectral.html#exercises",
+    "href": "02-spectral.html#exercises",
+    "title": "2 · Spectral decomposition",
+    "section": "Exercises",
+    "text": "Exercises\n\nExercise 1 Find the spectral decomposition of \\(\\begin{bmatrix}5&2\\\\2&2\\end{bmatrix}\\).\n\n\n\n\n\n\n\nSolution\n\n\n\n\n\nTrace 7, determinant 6, so \\(\\lambda=6,1\\). For \\(\\lambda=6\\): \\((-1)x+2y=0\\) gives \\(v=\\tfrac1{\\sqrt5}(2,1)\\). For \\(\\lambda=1\\): \\(4x+2y=0\\) gives \\(v=\\tfrac1{\\sqrt5}(1,-2)\\). Then \\(A=6\\,q_1q_1^T+1\\,q_2q_2^T\\).\n\n\n\n\nExercise 2 Is \\(\\begin{bmatrix}1&2\\\\2&1\\end{bmatrix}\\) positive definite?\n\n\n\n\n\n\n\nSolution\n\n\n\n\n\nEigenvalues are \\(1\\pm2=3,-1\\). One is negative, so it is not positive definite.",
+    "crumbs": [
+      "Session plan",
+      "Day 4 · Representation",
+      "2 · Spectral decomposition"
+    ]
+  },
+  {
+    "objectID": "02-spectral-revealjs.html#todays-questions",
+    "href": "02-spectral-revealjs.html#todays-questions",
+    "title": "2 · Spectral decomposition",
+    "section": "Today’s questions",
+    "text": "Today’s questions\n\nWhy start with symmetric matrices?\nHow can a matrix be written as a sum of simple rank-one pieces?"
+  },
+  {
+    "objectID": "02-spectral-revealjs.html#where-you-will-see-it",
+    "href": "02-spectral-revealjs.html#where-you-will-see-it",
+    "title": "2 · Spectral decomposition",
+    "section": "Where you will see it",
+    "text": "Where you will see it\n\nCovariance matrices are symmetric, so this is the engine of PCA.\nQuadratic forms \\(x^TAx\\) and positive definiteness.\nOptimisation: a positive definite Hessian means a minimum."
+  },
+  {
+    "objectID": "02-spectral-revealjs.html#first-principle",
+    "href": "02-spectral-revealjs.html#first-principle",
+    "title": "2 · Spectral decomposition",
+    "section": "First principle",
+    "text": "First principle\nIf a matrix only stretches along a few perpendicular directions, then in those directions its action is trivial. Change to that coordinate system, scale, change back. That is \\(A=Q\\Lambda Q^T\\)."
+  },
+  {
+    "objectID": "02-spectral-revealjs.html#why-it-is-useful",
+    "href": "02-spectral-revealjs.html#why-it-is-useful",
+    "title": "2 · Spectral decomposition",
+    "section": "Why it is useful",
+    "text": "Why it is useful\n\nPowers: \\(A^k=Q\\Lambda^kQ^T\\), so powers cost nothing once you have the decomposition.\nDefiniteness: \\(A\\) is positive definite exactly when all \\(\\lambda_i&gt;0\\). Covariance matrices are symmetric with \\(\\lambda_i\\ge0\\).\nQuadratic forms: \\(x^TAx=\\sum\\lambda_i(q_i^Tx)^2\\), which is the engine behind PCA."
+  },
+  {
+    "objectID": "02-spectral-revealjs.html#exercises",
+    "href": "02-spectral-revealjs.html#exercises",
+    "title": "2 · Spectral decomposition",
+    "section": "Exercises",
+    "text": "Exercises\n\nExercise 1 Find the spectral decomposition of \\(\\begin{bmatrix}5&2\\\\2&2\\end{bmatrix}\\).\n\n\n\n\n\n\n\n\nSolution\n\n\nTrace 7, determinant 6, so \\(\\lambda=6,1\\). For \\(\\lambda=6\\): \\((-1)x+2y=0\\) gives \\(v=\\tfrac1{\\sqrt5}(2,1)\\). For \\(\\lambda=1\\): \\(4x+2y=0\\) gives \\(v=\\tfrac1{\\sqrt5}(1,-2)\\). Then \\(A=6\\,q_1q_1^T+1\\,q_2q_2^T\\)."
+  },
+  {
+    "objectID": "02-spectral-revealjs.html#key-takeaways",
+    "href": "02-spectral-revealjs.html#key-takeaways",
+    "title": "2 · Spectral decomposition",
+    "section": "Key takeaways",
+    "text": "Key takeaways\n\n\\(A=Q\\Lambda Q^T=\\sum_i\\lambda_iq_iq_i^T\\) for symmetric \\(A\\).\nEigenvalues are real and eigenvectors are orthonormal.\n\\(A^k=Q\\Lambda^kQ^T\\), and \\(A\\) is positive definite exactly when all \\(\\lambda_i&gt;0\\).\nApplies to square symmetric matrices; rectangular data need the SVD."
+  },
+  {
+    "objectID": "02-spectral-revealjs.html#check-yourself",
+    "href": "02-spectral-revealjs.html#check-yourself",
+    "title": "2 · Spectral decomposition",
+    "section": "Check yourself",
+    "text": "Check yourself\nWhat are the eigenvalues of \\(\\begin{bmatrix}0&1\\\\1&0\\end{bmatrix}\\)? Is it positive definite?\n\n\\(\\lambda=\\pm1\\), so it is not positive definite."
+  },
+  {
+    "objectID": "01-representation-revealjs.html#todays-questions",
+    "href": "01-representation-revealjs.html#todays-questions",
+    "title": "1 · Data as matrices",
+    "section": "Today’s questions",
+    "text": "Today’s questions\n\nHow do we write a dataset as a matrix?\nWhat does a matrix do to space?\nWhat is an eigenvector, and why do we want one?"
+  },
+  {
+    "objectID": "01-representation-revealjs.html#roadmap-two-days-one-story",
+    "href": "01-representation-revealjs.html#roadmap-two-days-one-story",
+    "title": "1 · Data as matrices",
+    "section": "Roadmap: two days, one story",
+    "text": "Roadmap: two days, one story\n\nflowchart LR\n  X[\"Data matrix\"] --&gt; S[\"Spectral decomposition\"]\n  S --&gt; V[\"SVD\"]\n  V --&gt; P[\"PCA\"]\n  V --&gt; R[\"Least squares\"]\n  Q[\"Random variables\"] --&gt; M[\"MLE\"]\n  M --&gt; R\n  R --&gt; D[\"Data science process\"]\n  P --&gt; D\n\n\n\n\nflowchart LR\n  X[\"Data matrix\"] --&gt; S[\"Spectral decomposition\"]\n  S --&gt; V[\"SVD\"]\n  V --&gt; P[\"PCA\"]\n  V --&gt; R[\"Least squares\"]\n  Q[\"Random variables\"] --&gt; M[\"MLE\"]\n  M --&gt; R\n  R --&gt; D[\"Data science process\"]\n  P --&gt; D\n\n\n\n\n\n\n\nDay 4 is the left half (representation), Day 5 the right half (uncertainty, relationship, process). The arrows from SVD to PCA and to least squares are the two links worth stating aloud."
+  },
+  {
+    "objectID": "01-representation-revealjs.html#first-principle",
+    "href": "01-representation-revealjs.html#first-principle",
+    "title": "1 · Data as matrices",
+    "section": "First principle",
+    "text": "First principle\nA dataset with \\(n\\) samples and \\(d\\) measurements is a table of numbers, so it is a matrix \\(X\\in\\mathbb R^{n\\times d}\\). Rows are samples, columns are features. The same idea covers an image (pixel intensities), a text collection (word counts per document) and a ratings table (users by movies).\nA matrix is also a function: \\(x\\mapsto Ax\\) stretches, rotates and shears space. Decomposing a matrix means rewriting that function as a few simple steps (rotate, scale, rotate). That is what spectral decomposition, SVD and PCA do."
+  },
+  {
+    "objectID": "01-representation-revealjs.html#eigenvectors-in-one-picture",
+    "href": "01-representation-revealjs.html#eigenvectors-in-one-picture",
+    "title": "1 · Data as matrices",
+    "section": "Eigenvectors in one picture",
+    "text": "Eigenvectors in one picture\nAn eigenvector of a square matrix is a direction that the matrix only stretches: \\(Av=\\lambda v\\). Eigenvalues solve \\(\\det(A-\\lambda I)=0\\), and always \\(\\operatorname{tr}A=\\sum\\lambda_i\\) and \\(\\det A=\\prod\\lambda_i\\).\nThe picture below sends the unit circle through \\(A=\\begin{bmatrix}2&1\\\\1&2\\end{bmatrix}\\). The circle becomes an ellipse whose axes lie along the eigenvectors, with lengths 3 and 1."
+  },
+  {
+    "objectID": "01-representation-revealjs.html#exercises",
+    "href": "01-representation-revealjs.html#exercises",
+    "title": "1 · Data as matrices",
+    "section": "Exercises",
+    "text": "Exercises\n\nExercise 1 Find the eigenvalues of \\(\\begin{bmatrix}4&1\\\\2&3\\end{bmatrix}\\) and check them with the trace and determinant.\n\n\n\n\n\n\n\n\nSolution\n\n\n\\(\\lambda^2-7\\lambda+10=0\\), so \\(\\lambda=5,2\\). Trace 7 = 5+2 and determinant 10 = 5·2."
+  },
+  {
+    "objectID": "01-representation-revealjs.html#key-takeaways",
+    "href": "01-representation-revealjs.html#key-takeaways",
+    "title": "1 · Data as matrices",
+    "section": "Key takeaways",
+    "text": "Key takeaways\n\nData are a matrix: rows are samples, columns are features.\nA matrix is a linear map; decomposing it means rewriting it as simple steps.\nRank counts independent directions. Nearly low rank means redundancy we can exploit.\nAn eigenvector is only stretched: \\(Av=\\lambda v\\), with \\(\\operatorname{tr}A=\\sum\\lambda_i\\) and \\(\\det A=\\prod\\lambda_i\\)."
+  },
+  {
+    "objectID": "01-representation-revealjs.html#check-yourself",
+    "href": "01-representation-revealjs.html#check-yourself",
+    "title": "1 · Data as matrices",
+    "section": "Check yourself",
+    "text": "Check yourself\nA 3×3 matrix has eigenvalues 2, 5 and 1. What are its trace and determinant?\n\nTrace 8, determinant 10."
+  },
+  {
+    "objectID": "01-representation.html",
+    "href": "01-representation.html",
+    "title": "1 · Data as matrices",
+    "section": "",
+    "text": "A dataset with \\(n\\) samples and \\(d\\) measurements is a table of numbers, so it is a matrix \\(X\\in\\mathbb R^{n\\times d}\\). Rows are samples, columns are features. The same idea covers an image (pixel intensities), a text collection (word counts per document) and a ratings table (users by movies).\nA matrix is also a function: \\(x\\mapsto Ax\\) stretches, rotates and shears space. Decomposing a matrix means rewriting that function as a few simple steps (rotate, scale, rotate). That is what spectral decomposition, SVD and PCA do.\n\nDefinition 1 (Rank) The rank of \\(A\\) is the number of linearly independent columns, equivalently the dimension of the column space. A rank-\\(r\\) matrix needs only \\(r\\) directions to describe all its columns.\n\n\nExample 1 (A small data matrix) Four students, three test scores:\n\\[X=\\begin{bmatrix}8&6&14\\\\5&5&11\\\\9&3&12\\\\4&7&10\\end{bmatrix}\\]\nRow 1 is student 1. The third score is close to the sum of the first two, but not exactly, so the rank is 3. If it were always exactly the sum, the rank would drop to 2 and one column would be redundant. Real data are rarely exactly low rank, but they are often nearly so, and that is what we exploit.\n\n\nimport numpy as np, matplotlib.pyplot as plt\nnp.set_printoptions(precision=4, suppress=True)\nX = np.array([[8,6,14],[5,5,11],[9,3,12],[4,7,10.]])\nprint(\"shape (n, d):\", X.shape, \"| rank:\", np.linalg.matrix_rank(X))\nX_dep = X.copy(); X_dep[:,2] = X[:,0] + X[:,1]\nprint(\"rank when column 3 = col1 + col2:\", np.linalg.matrix_rank(X_dep))\n\nshape (n, d): (4, 3) | rank: 3\nrank when column 3 = col1 + col2: 2",
+    "crumbs": [
+      "Session plan",
+      "Day 4 · Representation",
+      "1 · Data as matrices"
+    ]
+  },
+  {
+    "objectID": "01-representation.html#first-principle",
+    "href": "01-representation.html#first-principle",
+    "title": "1 · Data as matrices",
+    "section": "",
+    "text": "A dataset with \\(n\\) samples and \\(d\\) measurements is a table of numbers, so it is a matrix \\(X\\in\\mathbb R^{n\\times d}\\). Rows are samples, columns are features. The same idea covers an image (pixel intensities), a text collection (word counts per document) and a ratings table (users by movies).\nA matrix is also a function: \\(x\\mapsto Ax\\) stretches, rotates and shears space. Decomposing a matrix means rewriting that function as a few simple steps (rotate, scale, rotate). That is what spectral decomposition, SVD and PCA do.\n\nDefinition 1 (Rank) The rank of \\(A\\) is the number of linearly independent columns, equivalently the dimension of the column space. A rank-\\(r\\) matrix needs only \\(r\\) directions to describe all its columns.\n\n\nExample 1 (A small data matrix) Four students, three test scores:\n\\[X=\\begin{bmatrix}8&6&14\\\\5&5&11\\\\9&3&12\\\\4&7&10\\end{bmatrix}\\]\nRow 1 is student 1. The third score is close to the sum of the first two, but not exactly, so the rank is 3. If it were always exactly the sum, the rank would drop to 2 and one column would be redundant. Real data are rarely exactly low rank, but they are often nearly so, and that is what we exploit.\n\n\nimport numpy as np, matplotlib.pyplot as plt\nnp.set_printoptions(precision=4, suppress=True)\nX = np.array([[8,6,14],[5,5,11],[9,3,12],[4,7,10.]])\nprint(\"shape (n, d):\", X.shape, \"| rank:\", np.linalg.matrix_rank(X))\nX_dep = X.copy(); X_dep[:,2] = X[:,0] + X[:,1]\nprint(\"rank when column 3 = col1 + col2:\", np.linalg.matrix_rank(X_dep))\n\nshape (n, d): (4, 3) | rank: 3\nrank when column 3 = col1 + col2: 2",
+    "crumbs": [
+      "Session plan",
+      "Day 4 · Representation",
+      "1 · Data as matrices"
+    ]
+  },
+  {
+    "objectID": "01-representation.html#eigenvectors-in-one-picture",
+    "href": "01-representation.html#eigenvectors-in-one-picture",
+    "title": "1 · Data as matrices",
+    "section": "Eigenvectors in one picture",
+    "text": "Eigenvectors in one picture\nAn eigenvector of a square matrix is a direction that the matrix only stretches: \\(Av=\\lambda v\\). Eigenvalues solve \\(\\det(A-\\lambda I)=0\\), and always \\(\\operatorname{tr}A=\\sum\\lambda_i\\) and \\(\\det A=\\prod\\lambda_i\\).\nThe picture below sends the unit circle through \\(A=\\begin{bmatrix}2&1\\\\1&2\\end{bmatrix}\\). The circle becomes an ellipse whose axes lie along the eigenvectors, with lengths 3 and 1.\n\nA = np.array([[2.,1.],[1.,2.]])\nt = np.linspace(0, 2*np.pi, 200)\nC = np.vstack([np.cos(t), np.sin(t)])\nE = A @ C\nfig, ax = plt.subplots(figsize=(4.5,4.5))\nax.plot(*C, label=\"unit circle\"); ax.plot(*E, label=\"image under A\")\nax.set_aspect(\"equal\"); ax.axhline(0,c=\"k\",lw=.5); ax.axvline(0,c=\"k\",lw=.5); ax.legend(); plt.show()\n\n\n\n\n\n\n\nFigure 1: The unit circle mapped by A becomes an ellipse. Its axes are the eigenvectors, stretched by the eigenvalues 3 and 1.\n\n\n\n\n\n\n\n\n\n\n\nFacilitator note\n\n\n\nAsk the room: “Which direction gets stretched most?” before showing the eigenvalues. Then show that the longest axis points along \\((1,1)\\), with length 3. Common mistake: students think eigenvectors exist only for symmetric matrices. They exist for any square matrix (possibly complex); symmetry is what makes them orthogonal and real (next chapter).",
+    "crumbs": [
+      "Session plan",
+      "Day 4 · Representation",
+      "1 · Data as matrices"
+    ]
+  },
+  {
+    "objectID": "01-representation.html#exercises",
+    "href": "01-representation.html#exercises",
+    "title": "1 · Data as matrices",
+    "section": "Exercises",
+    "text": "Exercises\n\nExercise 1 Find the eigenvalues of \\(\\begin{bmatrix}4&1\\\\2&3\\end{bmatrix}\\) and check them with the trace and determinant.\n\n\n\n\n\n\n\nSolution\n\n\n\n\n\n\\(\\lambda^2-7\\lambda+10=0\\), so \\(\\lambda=5,2\\). Trace 7 = 5+2 and determinant 10 = 5·2.\n\n\n\n\nExercise 2 What is the rank of \\(\\begin{bmatrix}1&2&3\\\\2&4&6\\\\1&0&1\\end{bmatrix}\\)?\n\n\n\n\n\n\n\nSolution\n\n\n\n\n\nRow 2 is twice row 1, and row 3 is not a multiple of row 1, so the rank is 2.",
+    "crumbs": [
+      "Session plan",
+      "Day 4 · Representation",
+      "1 · Data as matrices"
+    ]
+  },
+  {
+    "objectID": "03-svd-revealjs.html#todays-question",
+    "href": "03-svd-revealjs.html#todays-question",
+    "title": "3 · Singular value decomposition",
+    "section": "Today’s question",
+    "text": "Today’s question\nA photo of 427 × 640 pixels is 273,280 numbers. Can we describe it with far fewer and still recognise it?"
+  },
+  {
+    "objectID": "03-svd-revealjs.html#where-you-will-see-it",
+    "href": "03-svd-revealjs.html#where-you-will-see-it",
+    "title": "3 · Singular value decomposition",
+    "section": "Where you will see it",
+    "text": "Where you will see it\n\nImage and data compression (this chapter).\nNoise reduction: drop the small singular values.\nLatent semantic analysis and recommender systems use low-rank factors of a large table.\nLeast squares via the pseudo-inverse."
+  },
+  {
+    "objectID": "03-svd-revealjs.html#first-principle",
+    "href": "03-svd-revealjs.html#first-principle",
+    "title": "3 · Singular value decomposition",
+    "section": "First principle",
+    "text": "First principle\nSpectral decomposition needs a square symmetric matrix, and data matrices are rectangular. The trick: \\(A^TA\\) is always square, symmetric and positive semi-definite, so the spectral theorem applies to it. Its eigenvectors \\(v_i\\) are the input directions, \\(\\sigma_i=\\sqrt{\\lambda_i}\\) are the stretch factors, and \\(u_i=Av_i/\\sigma_i\\) are the output directions."
+  },
+  {
+    "objectID": "03-svd-revealjs.html#relationship-to-what-you-already-know",
+    "href": "03-svd-revealjs.html#relationship-to-what-you-already-know",
+    "title": "3 · Singular value decomposition",
+    "section": "Relationship to what you already know",
+    "text": "Relationship to what you already know\n\nIf \\(A\\) is symmetric positive semi-definite, the SVD is the spectral decomposition.\nIf \\(A\\) is symmetric with some negative eigenvalues, \\(\\sigma_i=|\\lambda_i|\\).\n\\(\\|A\\|_F^2=\\sum\\sigma_i^2\\) and \\(\\operatorname{rank}A\\) = number of nonzero \\(\\sigma_i\\).\nThe pseudo-inverse is \\(A^+=V\\Sigma^{+}U^T\\), which is how least squares is solved (chapter 7)."
+  },
+  {
+    "objectID": "03-svd-revealjs.html#low-rank-approximation",
+    "href": "03-svd-revealjs.html#low-rank-approximation",
+    "title": "3 · Singular value decomposition",
+    "section": "Low-rank approximation",
+    "text": "Low-rank approximation\n\nTheorem 2 (Eckart–Young) Let \\(A_k=\\sum_{i=1}^k\\sigma_iu_iv_i^T\\). Among all matrices of rank at most \\(k\\), \\(A_k\\) minimises \\(\\|A-B\\|_F\\) (and \\(\\|A-B\\|_2\\)), and \\[\\|A-A_k\\|_F=\\sqrt{\\sigma_{k+1}^2+\\dots+\\sigma_r^2},\\qquad \\|A-A_k\\|_2=\\sigma_{k+1}.\\]\n\nStoring \\(A_k\\) needs \\(k(m+n+1)\\) numbers instead of \\(mn\\). This is why a photograph, whose singular values fall off fast, compresses well."
+  },
+  {
+    "objectID": "03-svd-revealjs.html#exercises",
+    "href": "03-svd-revealjs.html#exercises",
+    "title": "3 · Singular value decomposition",
+    "section": "Exercises",
+    "text": "Exercises\n\nExercise 1 Find the SVD of \\(A=\\begin{bmatrix}3&0\\\\4&5\\end{bmatrix}\\).\n\n\n\n\n\n\n\n\nSolution\n\n\n\\(A^TA=\\begin{bmatrix}25&20\\\\20&25\\end{bmatrix}\\) has \\(\\lambda=45,5\\), so \\(\\sigma=3\\sqrt5,\\sqrt5\\) (product 15 = \\(|\\det A|\\)). \\(v_1=\\tfrac1{\\sqrt2}(1,1)\\), \\(v_2=\\tfrac1{\\sqrt2}(1,-1)\\). Then \\(u_1=Av_1/\\sigma_1=\\tfrac1{\\sqrt{10}}(1,3)\\) and \\(u_2=Av_2/\\sigma_2=\\tfrac1{\\sqrt{10}}(3,-1)\\). Check \\(u_1\\cdot u_2=0\\)."
+  },
+  {
+    "objectID": "03-svd-revealjs.html#key-takeaways",
+    "href": "03-svd-revealjs.html#key-takeaways",
+    "title": "3 · Singular value decomposition",
+    "section": "Key takeaways",
+    "text": "Key takeaways\n\n\\(A=U\\Sigma V^T=\\sum_i\\sigma_iu_iv_i^T\\) exists for every matrix.\n\\(\\sigma_i=\\sqrt{\\lambda_i(A^TA)}\\) and \\(u_i=Av_i/\\sigma_i\\).\nEckart–Young: truncating after \\(k\\) terms is the best rank-\\(k\\) approximation.\nRank-\\(k\\) storage is \\(k(m+n+1)\\) numbers instead of \\(mn\\)."
+  },
+  {
+    "objectID": "03-svd-revealjs.html#check-yourself",
+    "href": "03-svd-revealjs.html#check-yourself",
+    "title": "3 · Singular value decomposition",
+    "section": "Check yourself",
+    "text": "Check yourself\nA matrix has singular values \\(4, 3, 0\\). What is its rank, and the Frobenius error of its best rank-1 approximation?\n\nRank 2. Error \\(=\\sqrt{3^2+0^2}=3\\)."
+  },
+  {
+    "objectID": "03-svd.html",
+    "href": "03-svd.html",
+    "title": "3 · Singular value decomposition",
+    "section": "",
+    "text": "Spectral decomposition needs a square symmetric matrix, and data matrices are rectangular. The trick: \\(A^TA\\) is always square, symmetric and positive semi-definite, so the spectral theorem applies to it. Its eigenvectors \\(v_i\\) are the input directions, \\(\\sigma_i=\\sqrt{\\lambda_i}\\) are the stretch factors, and \\(u_i=Av_i/\\sigma_i\\) are the output directions.\n\nTheorem 1 (Singular value decomposition) Every real \\(m\\times n\\) matrix can be written \\(A=U\\Sigma V^T\\) where \\(U\\) (\\(m\\times m\\)) and \\(V\\) (\\(n\\times n\\)) are orthogonal and \\(\\Sigma\\) is diagonal with \\(\\sigma_1\\ge\\sigma_2\\ge\\dots\\ge0\\). The number of nonzero \\(\\sigma_i\\) is \\(\\operatorname{rank}A\\). Equivalently \\(A=\\sum_{i=1}^r\\sigma_iu_iv_i^T\\).\n\n\nProof. Why the construction works. Let \\(A^TAv_j=\\lambda_jv_j\\) with orthonormal \\(v_j\\) and \\(\\sigma_j=\\sqrt{\\lambda_j}&gt;0\\). Define \\(u_j=Av_j/\\sigma_j\\). Then \\[u_i^Tu_j=\\frac{v_i^TA^TAv_j}{\\sigma_i\\sigma_j}=\\frac{\\lambda_j\\,v_i^Tv_j}{\\sigma_i\\sigma_j}=\\delta_{ij},\\] so the \\(u_j\\) are orthonormal, and \\(Av_j=\\sigma_ju_j\\) for each \\(j\\) is the statement \\(AV=U\\Sigma\\).\n\n\nExample 1 (A 2×2 by hand) \\(A=\\begin{bmatrix}2&2\\\\-1&1\\end{bmatrix}\\). \\(A^TA=\\begin{bmatrix}5&3\\\\3&5\\end{bmatrix}\\) has \\(\\lambda=8,2\\) and \\(v_1=\\tfrac1{\\sqrt2}(1,1)\\), \\(v_2=\\tfrac1{\\sqrt2}(1,-1)\\). So \\(\\sigma_1=2\\sqrt2\\), \\(u_1=Av_1/\\sigma_1=(1,0)\\), and \\(\\sigma_2=\\sqrt2\\), \\(u_2=(0,-1)\\). Check: \\(\\sigma_1\\sigma_2=4=|\\det A|\\).\n\n\nimport numpy as np, matplotlib.pyplot as plt\nnp.set_printoptions(precision=4, suppress=True)\nA = np.array([[2.,2.],[-1.,1.]])\nlam, V = np.linalg.eigh(A.T @ A)\no = lam.argsort()[::-1]; lam, V = lam[o], V[:, o]\nsigma = np.sqrt(lam); U = (A @ V) / sigma\nprint(\"sigma:\", sigma, \"| 2*sqrt(2), sqrt(2):\", 2*np.sqrt(2), np.sqrt(2))\nprint(\"A = U S V^T:\", np.allclose(U @ np.diag(sigma) @ V.T, A))\nprint(\"matches np.linalg.svd:\", np.allclose(sigma, np.linalg.svd(A)[1]))\n\nsigma: [2.8284 1.4142] | 2*sqrt(2), sqrt(2): 2.8284271247461903 1.4142135623730951\nA = U S V^T: True\nmatches np.linalg.svd: True",
+    "crumbs": [
+      "Session plan",
+      "Day 4 · Representation",
+      "3 · Singular value decomposition"
+    ]
+  },
+  {
+    "objectID": "03-svd.html#first-principle",
+    "href": "03-svd.html#first-principle",
+    "title": "3 · Singular value decomposition",
+    "section": "",
+    "text": "Spectral decomposition needs a square symmetric matrix, and data matrices are rectangular. The trick: \\(A^TA\\) is always square, symmetric and positive semi-definite, so the spectral theorem applies to it. Its eigenvectors \\(v_i\\) are the input directions, \\(\\sigma_i=\\sqrt{\\lambda_i}\\) are the stretch factors, and \\(u_i=Av_i/\\sigma_i\\) are the output directions.\n\nTheorem 1 (Singular value decomposition) Every real \\(m\\times n\\) matrix can be written \\(A=U\\Sigma V^T\\) where \\(U\\) (\\(m\\times m\\)) and \\(V\\) (\\(n\\times n\\)) are orthogonal and \\(\\Sigma\\) is diagonal with \\(\\sigma_1\\ge\\sigma_2\\ge\\dots\\ge0\\). The number of nonzero \\(\\sigma_i\\) is \\(\\operatorname{rank}A\\). Equivalently \\(A=\\sum_{i=1}^r\\sigma_iu_iv_i^T\\).\n\n\nProof. Why the construction works. Let \\(A^TAv_j=\\lambda_jv_j\\) with orthonormal \\(v_j\\) and \\(\\sigma_j=\\sqrt{\\lambda_j}&gt;0\\). Define \\(u_j=Av_j/\\sigma_j\\). Then \\[u_i^Tu_j=\\frac{v_i^TA^TAv_j}{\\sigma_i\\sigma_j}=\\frac{\\lambda_j\\,v_i^Tv_j}{\\sigma_i\\sigma_j}=\\delta_{ij},\\] so the \\(u_j\\) are orthonormal, and \\(Av_j=\\sigma_ju_j\\) for each \\(j\\) is the statement \\(AV=U\\Sigma\\).\n\n\nExample 1 (A 2×2 by hand) \\(A=\\begin{bmatrix}2&2\\\\-1&1\\end{bmatrix}\\). \\(A^TA=\\begin{bmatrix}5&3\\\\3&5\\end{bmatrix}\\) has \\(\\lambda=8,2\\) and \\(v_1=\\tfrac1{\\sqrt2}(1,1)\\), \\(v_2=\\tfrac1{\\sqrt2}(1,-1)\\). So \\(\\sigma_1=2\\sqrt2\\), \\(u_1=Av_1/\\sigma_1=(1,0)\\), and \\(\\sigma_2=\\sqrt2\\), \\(u_2=(0,-1)\\). Check: \\(\\sigma_1\\sigma_2=4=|\\det A|\\).\n\n\nimport numpy as np, matplotlib.pyplot as plt\nnp.set_printoptions(precision=4, suppress=True)\nA = np.array([[2.,2.],[-1.,1.]])\nlam, V = np.linalg.eigh(A.T @ A)\no = lam.argsort()[::-1]; lam, V = lam[o], V[:, o]\nsigma = np.sqrt(lam); U = (A @ V) / sigma\nprint(\"sigma:\", sigma, \"| 2*sqrt(2), sqrt(2):\", 2*np.sqrt(2), np.sqrt(2))\nprint(\"A = U S V^T:\", np.allclose(U @ np.diag(sigma) @ V.T, A))\nprint(\"matches np.linalg.svd:\", np.allclose(sigma, np.linalg.svd(A)[1]))\n\nsigma: [2.8284 1.4142] | 2*sqrt(2), sqrt(2): 2.8284271247461903 1.4142135623730951\nA = U S V^T: True\nmatches np.linalg.svd: True",
+    "crumbs": [
+      "Session plan",
+      "Day 4 · Representation",
+      "3 · Singular value decomposition"
+    ]
+  },
+  {
+    "objectID": "03-svd.html#relationship-to-what-you-already-know",
+    "href": "03-svd.html#relationship-to-what-you-already-know",
+    "title": "3 · Singular value decomposition",
+    "section": "Relationship to what you already know",
+    "text": "Relationship to what you already know\n\nIf \\(A\\) is symmetric positive semi-definite, the SVD is the spectral decomposition.\nIf \\(A\\) is symmetric with some negative eigenvalues, \\(\\sigma_i=|\\lambda_i|\\).\n\\(\\|A\\|_F^2=\\sum\\sigma_i^2\\) and \\(\\operatorname{rank}A\\) = number of nonzero \\(\\sigma_i\\).\nThe pseudo-inverse is \\(A^+=V\\Sigma^{+}U^T\\), which is how least squares is solved (chapter 7).",
+    "crumbs": [
+      "Session plan",
+      "Day 4 · Representation",
+      "3 · Singular value decomposition"
+    ]
+  },
+  {
+    "objectID": "03-svd.html#low-rank-approximation",
+    "href": "03-svd.html#low-rank-approximation",
+    "title": "3 · Singular value decomposition",
+    "section": "Low-rank approximation",
+    "text": "Low-rank approximation\n\nTheorem 2 (Eckart–Young) Let \\(A_k=\\sum_{i=1}^k\\sigma_iu_iv_i^T\\). Among all matrices of rank at most \\(k\\), \\(A_k\\) minimises \\(\\|A-B\\|_F\\) (and \\(\\|A-B\\|_2\\)), and \\[\\|A-A_k\\|_F=\\sqrt{\\sigma_{k+1}^2+\\dots+\\sigma_r^2},\\qquad \\|A-A_k\\|_2=\\sigma_{k+1}.\\]\n\nStoring \\(A_k\\) needs \\(k(m+n+1)\\) numbers instead of \\(mn\\). This is why a photograph, whose singular values fall off fast, compresses well.\n\nfrom sklearn.datasets import load_sample_image\nimg = load_sample_image(\"china.jpg\").mean(axis=2) / 255.0\nm, n = img.shape\nU, s, Vt = np.linalg.svd(img, full_matrices=False)\nfig, ax = plt.subplots(1, 4, figsize=(12, 3.2))\nax[0].imshow(img, cmap=\"gray\"); ax[0].set_title(\"original\")\nfor a, k in zip(ax[1:], [5, 20, 60]):\n    Ak = (U[:, :k] * s[:k]) @ Vt[:k]\n    a.imshow(Ak, cmap=\"gray\"); a.set_title(f\"k={k}, storage {k*(m+n+1)/(m*n):.0%}\")\n    print(f\"k={k:3d} error {np.linalg.norm(img-Ak,'fro'):.4f}  Eckart-Young {np.sqrt((s[k:]**2).sum()):.4f}\")\nfor a in ax: a.axis(\"off\")\nplt.show()\n\nk=  5 error 62.9938  Eckart-Young 62.9938\nk= 20 error 46.6532  Eckart-Young 46.6532\nk= 60 error 32.7235  Eckart-Young 32.7235\n\n\n\n\n\n\n\n\nFigure 1: Rank-k approximations of a 427 × 640 grayscale image.\n\n\n\n\n\n\nplt.semilogy(s); plt.xlabel(\"i\"); plt.ylabel(r\"$\\sigma_i$\"); plt.show()\n\n\n\n\n\n\n\nFigure 2: Singular values of the image on a log scale. Fast decay means the image is close to low rank.\n\n\n\n\n\n\n\n\n\n\n\nFacilitator note\n\n\n\nTwo mistakes recur. (1) Students compute \\(U\\) from \\(AA^T\\) and \\(V\\) from \\(A^TA\\) independently, and get sign mismatches. Always get \\(u_i\\) from \\(Av_i/\\sigma_i\\). (2) Students confuse singular values with eigenvalues: \\(\\sigma_i^2\\) are the eigenvalues of \\(A^TA\\). The “rank-\\(k\\) by truncation” idea is the single most important takeaway for PCA next.",
+    "crumbs": [
+      "Session plan",
+      "Day 4 · Representation",
+      "3 · Singular value decomposition"
+    ]
+  },
+  {
+    "objectID": "03-svd.html#exercises",
+    "href": "03-svd.html#exercises",
+    "title": "3 · Singular value decomposition",
+    "section": "Exercises",
+    "text": "Exercises\n\nExercise 1 Find the SVD of \\(A=\\begin{bmatrix}3&0\\\\4&5\\end{bmatrix}\\).\n\n\n\n\n\n\n\nSolution\n\n\n\n\n\n\\(A^TA=\\begin{bmatrix}25&20\\\\20&25\\end{bmatrix}\\) has \\(\\lambda=45,5\\), so \\(\\sigma=3\\sqrt5,\\sqrt5\\) (product 15 = \\(|\\det A|\\)). \\(v_1=\\tfrac1{\\sqrt2}(1,1)\\), \\(v_2=\\tfrac1{\\sqrt2}(1,-1)\\). Then \\(u_1=Av_1/\\sigma_1=\\tfrac1{\\sqrt{10}}(1,3)\\) and \\(u_2=Av_2/\\sigma_2=\\tfrac1{\\sqrt{10}}(3,-1)\\). Check \\(u_1\\cdot u_2=0\\).\n\n\n\n\nExercise 2 Show that \\(A=\\begin{bmatrix}1&2\\\\2&4\\end{bmatrix}\\) has rank 1 and find its only nonzero singular value.\n\n\n\n\n\n\n\nSolution\n\n\n\n\n\nRow 2 is twice row 1. \\(A^TA=\\begin{bmatrix}5&10\\\\10&20\\end{bmatrix}\\) has trace 25 and determinant 0, so \\(\\lambda=25,0\\) and \\(\\sigma_1=5\\). Check: \\(\\|A\\|_F^2=1+4+4+16=25=\\sigma_1^2\\).\n\n\n\n\nExercise 3 In the image example, find the smallest \\(k\\) so that \\(\\sum_{i\\le k}\\sigma_i^2\\ge0.9\\sum_i\\sigma_i^2\\).\n\n\n\n\n\n\n\nSolution\n\n\n\n\n\nenergy = np.cumsum(s**2) / np.sum(s**2)\nk = int(np.searchsorted(energy, 0.9) + 1)",
+    "crumbs": [
+      "Session plan",
+      "Day 4 · Representation",
+      "3 · Singular value decomposition"
+    ]
+  },
+  {
+    "objectID": "05-probability-revealjs.html#todays-question",
+    "href": "05-probability-revealjs.html#todays-question",
+    "title": "5 · Probability and Bayes’ theorem",
+    "section": "Today’s question",
+    "text": "Today’s question\nA test is 99% sensitive and you test positive. How worried should you be?\n\nHold that thought. By the end of this chapter the answer will be one in six."
+  },
+  {
+    "objectID": "05-probability-revealjs.html#where-you-will-see-it",
+    "href": "05-probability-revealjs.html#where-you-will-see-it",
+    "title": "5 · Probability and Bayes’ theorem",
+    "section": "Where you will see it",
+    "text": "Where you will see it\n\nSpam filters (naive Bayes).\nDiagnostic testing and screening.\nUpdating beliefs as evidence arrives.\nProbabilistic outputs of classifiers."
+  },
+  {
+    "objectID": "05-probability-revealjs.html#first-principle",
+    "href": "05-probability-revealjs.html#first-principle",
+    "title": "5 · Probability and Bayes’ theorem",
+    "section": "First principle",
+    "text": "First principle\nProbability measures uncertainty. A probability assigns each event \\(A\\) a number \\(P(A)\\in[0,1]\\) with \\(P(\\Omega)=1\\) and \\(P(A\\cup B)=P(A)+P(B)\\) for disjoint events. Everything else follows."
+  },
+  {
+    "objectID": "05-probability-revealjs.html#random-variables",
+    "href": "05-probability-revealjs.html#random-variables",
+    "title": "5 · Probability and Bayes’ theorem",
+    "section": "Random variables",
+    "text": "Random variables\nA random variable \\(X\\) maps outcomes to numbers. Its expectation is \\(E[X]=\\sum xP(X=x)\\) (an integral for continuous \\(X\\)), and its variance is \\(\\operatorname{Var}(X)=E[X^2]-(E[X])^2\\).\n\n\n\n\n\n\n\n\n\nDistribution\nUse\n\\(E[X]\\)\n\\(\\operatorname{Var}(X)\\)\n\n\n\n\nBernoulli(\\(p\\))\none yes/no trial\n\\(p\\)\n\\(p(1-p)\\)\n\n\nBinomial(\\(n,p\\))\nsuccesses in \\(n\\) trials\n\\(np\\)\n\\(np(1-p)\\)\n\n\nPoisson(\\(\\lambda\\))\ncounts of rare events\n\\(\\lambda\\)\n\\(\\lambda\\)\n\n\nNormal(\\(\\mu,\\sigma^2\\))\nsums of many small effects\n\\(\\mu\\)\n\\(\\sigma^2\\)"
+  },
+  {
+    "objectID": "05-probability-revealjs.html#exercises",
+    "href": "05-probability-revealjs.html#exercises",
+    "title": "5 · Probability and Bayes’ theorem",
+    "section": "Exercises",
+    "text": "Exercises\n\nExercise 1 An urn has 3 red and 2 blue balls. Two balls are drawn without replacement. Find \\(P(\\text{both red})\\).\n\n\n\n\n\n\n\n\nSolution\n\n\n\\(\\frac35\\cdot\\frac24=\\frac{3}{10}\\)."
+  },
+  {
+    "objectID": "05-probability-revealjs.html#key-takeaways",
+    "href": "05-probability-revealjs.html#key-takeaways",
+    "title": "5 · Probability and Bayes’ theorem",
+    "section": "Key takeaways",
+    "text": "Key takeaways\n\n\\(P(A\\mid B)=P(A\\cap B)/P(B)\\).\nBayes: posterior ∝ likelihood × prior.\nThink in natural frequencies; remember the base rate.\n\\(E[X]\\) and \\(\\operatorname{Var}(X)=E[X^2]-(E[X])^2\\) summarise a random variable."
+  },
+  {
+    "objectID": "05-probability-revealjs.html#check-yourself",
+    "href": "05-probability-revealjs.html#check-yourself",
+    "title": "5 · Probability and Bayes’ theorem",
+    "section": "Check yourself",
+    "text": "Check yourself\nWhy is \\(P(D\\mid +)\\) small although sensitivity is 99%?\n\nThe disease is rare, so false alarms from the many healthy people outnumber true detections."
+  },
+  {
+    "objectID": "05-probability.html",
+    "href": "05-probability.html",
+    "title": "5 · Probability and Bayes’ theorem",
+    "section": "",
+    "text": "Probability measures uncertainty. A probability assigns each event \\(A\\) a number \\(P(A)\\in[0,1]\\) with \\(P(\\Omega)=1\\) and \\(P(A\\cup B)=P(A)+P(B)\\) for disjoint events. Everything else follows.\n\nDefinition 1 (Conditional probability and independence) \\(P(A\\mid B)=\\dfrac{P(A\\cap B)}{P(B)}\\) for \\(P(B)&gt;0\\). Events are independent when \\(P(A\\cap B)=P(A)P(B)\\), equivalently \\(P(A\\mid B)=P(A)\\).\n\n\nTheorem 1 (Total probability and Bayes’ theorem) If \\(A_1,\\dots,A_k\\) partition the sample space, then \\[P(B)=\\sum_jP(B\\mid A_j)P(A_j),\\qquad P(A_i\\mid B)=\\frac{P(B\\mid A_i)P(A_i)}{\\sum_jP(B\\mid A_j)P(A_j)}.\\]\n\n\nProof. \\(P(A_i\\mid B)=P(A_i\\cap B)/P(B)\\) and \\(P(A_i\\cap B)=P(B\\mid A_i)P(A_i)\\) by the definition of conditional probability. Substitute total probability for \\(P(B)\\).\n\nIn words: posterior ∝ likelihood × prior. Bayes reverses the direction of conditioning, and the prior matters.\n\nExample 1 (A medical test) Prevalence 1%, sensitivity \\(P(+\\mid D)=0.99\\), false-positive rate \\(P(+\\mid D^c)=0.05\\). \\[P(D\\mid+)=\\frac{0.99\\cdot0.01}{0.99\\cdot0.01+0.05\\cdot0.99}=\\frac{0.0099}{0.0594}=\\frac16\\approx0.167.\\] In 10,000 people, 100 are ill and 99 test positive; of the 9,900 healthy, 495 test positive. So 99 of 594 positives are ill. Healthy people are so numerous that false alarms outnumber true detections.\n\n\nimport numpy as np, matplotlib.pyplot as plt\nfrom scipy import stats\ndef bayes(prior, sens, fpr): return sens * prior / (sens * prior + fpr * (1 - prior))\nprint(\"P(D|+) =\", round(bayes(0.01, .99, .05), 4))\nrng = np.random.default_rng(0); N = 1_000_000\nsick = rng.random(N) &lt; .01\npos = np.where(sick, rng.random(N) &lt; .99, rng.random(N) &lt; .05)\nprint(\"simulation:\", round(sick[pos].mean(), 4))\np = .01                                       # repeated independent positive tests\nfor i in range(1, 4):\n    p = bayes(p, .99, .05); print(f\"after test {i}: {p:.4f}\")\n\nP(D|+) = 0.1667\nsimulation: 0.167\nafter test 1: 0.1667\nafter test 2: 0.7984\nafter test 3: 0.9874\n\n\n\nExample 2 (Two machines) Machine A makes 60% of items with 2% defective; machine B makes 40% with 5% defective. A defective item is found. \\[P(A\\mid\\text{def})=\\frac{0.6\\cdot0.02}{0.6\\cdot0.02+0.4\\cdot0.05}=\\frac{0.012}{0.032}=0.375.\\]",
+    "crumbs": [
+      "Session plan",
+      "Day 5 · Uncertainty and relationship",
+      "5 · Probability and Bayes' theorem"
+    ]
+  },
+  {
+    "objectID": "05-probability.html#first-principle",
+    "href": "05-probability.html#first-principle",
+    "title": "5 · Probability and Bayes’ theorem",
+    "section": "",
+    "text": "Probability measures uncertainty. A probability assigns each event \\(A\\) a number \\(P(A)\\in[0,1]\\) with \\(P(\\Omega)=1\\) and \\(P(A\\cup B)=P(A)+P(B)\\) for disjoint events. Everything else follows.\n\nDefinition 1 (Conditional probability and independence) \\(P(A\\mid B)=\\dfrac{P(A\\cap B)}{P(B)}\\) for \\(P(B)&gt;0\\). Events are independent when \\(P(A\\cap B)=P(A)P(B)\\), equivalently \\(P(A\\mid B)=P(A)\\).\n\n\nTheorem 1 (Total probability and Bayes’ theorem) If \\(A_1,\\dots,A_k\\) partition the sample space, then \\[P(B)=\\sum_jP(B\\mid A_j)P(A_j),\\qquad P(A_i\\mid B)=\\frac{P(B\\mid A_i)P(A_i)}{\\sum_jP(B\\mid A_j)P(A_j)}.\\]\n\n\nProof. \\(P(A_i\\mid B)=P(A_i\\cap B)/P(B)\\) and \\(P(A_i\\cap B)=P(B\\mid A_i)P(A_i)\\) by the definition of conditional probability. Substitute total probability for \\(P(B)\\).\n\nIn words: posterior ∝ likelihood × prior. Bayes reverses the direction of conditioning, and the prior matters.\n\nExample 1 (A medical test) Prevalence 1%, sensitivity \\(P(+\\mid D)=0.99\\), false-positive rate \\(P(+\\mid D^c)=0.05\\). \\[P(D\\mid+)=\\frac{0.99\\cdot0.01}{0.99\\cdot0.01+0.05\\cdot0.99}=\\frac{0.0099}{0.0594}=\\frac16\\approx0.167.\\] In 10,000 people, 100 are ill and 99 test positive; of the 9,900 healthy, 495 test positive. So 99 of 594 positives are ill. Healthy people are so numerous that false alarms outnumber true detections.\n\n\nimport numpy as np, matplotlib.pyplot as plt\nfrom scipy import stats\ndef bayes(prior, sens, fpr): return sens * prior / (sens * prior + fpr * (1 - prior))\nprint(\"P(D|+) =\", round(bayes(0.01, .99, .05), 4))\nrng = np.random.default_rng(0); N = 1_000_000\nsick = rng.random(N) &lt; .01\npos = np.where(sick, rng.random(N) &lt; .99, rng.random(N) &lt; .05)\nprint(\"simulation:\", round(sick[pos].mean(), 4))\np = .01                                       # repeated independent positive tests\nfor i in range(1, 4):\n    p = bayes(p, .99, .05); print(f\"after test {i}: {p:.4f}\")\n\nP(D|+) = 0.1667\nsimulation: 0.167\nafter test 1: 0.1667\nafter test 2: 0.7984\nafter test 3: 0.9874\n\n\n\nExample 2 (Two machines) Machine A makes 60% of items with 2% defective; machine B makes 40% with 5% defective. A defective item is found. \\[P(A\\mid\\text{def})=\\frac{0.6\\cdot0.02}{0.6\\cdot0.02+0.4\\cdot0.05}=\\frac{0.012}{0.032}=0.375.\\]",
+    "crumbs": [
+      "Session plan",
+      "Day 5 · Uncertainty and relationship",
+      "5 · Probability and Bayes' theorem"
+    ]
+  },
+  {
+    "objectID": "05-probability.html#random-variables",
+    "href": "05-probability.html#random-variables",
+    "title": "5 · Probability and Bayes’ theorem",
+    "section": "Random variables",
+    "text": "Random variables\nA random variable \\(X\\) maps outcomes to numbers. Its expectation is \\(E[X]=\\sum xP(X=x)\\) (an integral for continuous \\(X\\)), and its variance is \\(\\operatorname{Var}(X)=E[X^2]-(E[X])^2\\).\n\n\n\n\n\n\n\n\n\nDistribution\nUse\n\\(E[X]\\)\n\\(\\operatorname{Var}(X)\\)\n\n\n\n\nBernoulli(\\(p\\))\none yes/no trial\n\\(p\\)\n\\(p(1-p)\\)\n\n\nBinomial(\\(n,p\\))\nsuccesses in \\(n\\) trials\n\\(np\\)\n\\(np(1-p)\\)\n\n\nPoisson(\\(\\lambda\\))\ncounts of rare events\n\\(\\lambda\\)\n\\(\\lambda\\)\n\n\nNormal(\\(\\mu,\\sigma^2\\))\nsums of many small effects\n\\(\\mu\\)\n\\(\\sigma^2\\)\n\n\n\n\nn, p = 10, .3\nk = np.arange(n + 1)\nplt.bar(k, stats.binom.pmf(k, n, p)); plt.xlabel(\"k\"); plt.ylabel(\"P(X=k)\"); plt.show()\nx = rng.binomial(n, p, 200_000)\nprint(\"mean:\", n*p, x.mean().round(3), \"| variance:\", n*p*(1-p), x.var().round(3))\n\n\n\n\n\n\n\nFigure 1: Binomial(10, 0.3): exact probabilities, with the simulated mean and variance checked against np and np(1-p).\n\n\n\n\n\nmean: 3.0 2.995 | variance: 2.0999999999999996 2.097\n\n\n\n\n\n\n\n\nFacilitator note\n\n\n\nTeach the medical example with natural frequencies (10,000 people) before the formula; most learners then understand it without algebra. Name the error: base-rate neglect. Also point out the independence assumption in the repeated-test loop: it is reasonable for independent repeat tests, not for the same flawed test repeated on the same sample.",
+    "crumbs": [
+      "Session plan",
+      "Day 5 · Uncertainty and relationship",
+      "5 · Probability and Bayes' theorem"
+    ]
+  },
+  {
+    "objectID": "05-probability.html#exercises",
+    "href": "05-probability.html#exercises",
+    "title": "5 · Probability and Bayes’ theorem",
+    "section": "Exercises",
+    "text": "Exercises\n\nExercise 1 An urn has 3 red and 2 blue balls. Two balls are drawn without replacement. Find \\(P(\\text{both red})\\).\n\n\n\n\n\n\n\nSolution\n\n\n\n\n\n\\(\\frac35\\cdot\\frac24=\\frac{3}{10}\\).\n\n\n\n\nExercise 2 20% of emails are spam. The word “offer” appears in 60% of spam and 5% of non-spam. An email contains “offer”. Find the probability it is spam.\n\n\n\n\n\n\n\nSolution\n\n\n\n\n\n\\(\\dfrac{0.6\\cdot0.2}{0.6\\cdot0.2+0.05\\cdot0.8}=\\dfrac{0.12}{0.16}=0.75\\).\n\n\n\n\nExercise 3 \\(X\\) takes values 0, 1, 2 with probabilities 0.2, 0.5, 0.3. Find \\(E[X]\\) and \\(\\operatorname{Var}(X)\\).\n\n\n\n\n\n\n\nSolution\n\n\n\n\n\n\\(E[X]=0.5+0.6=1.1\\). \\(E[X^2]=0.5+1.2=1.7\\). \\(\\operatorname{Var}(X)=1.7-1.21=0.49\\).",
+    "crumbs": [
+      "Session plan",
+      "Day 5 · Uncertainty and relationship",
+      "5 · Probability and Bayes' theorem"
+    ]
+  },
+  {
+    "objectID": "07-regression-revealjs.html#todays-question",
+    "href": "07-regression-revealjs.html#todays-question",
+    "title": "7 · Correlation and least squares regression",
+    "section": "Today’s question",
+    "text": "Today’s question\nHow strongly are \\(x\\) and \\(y\\) related, and can we predict \\(y\\) from \\(x\\)?"
+  },
+  {
+    "objectID": "07-regression-revealjs.html#where-you-will-see-it",
+    "href": "07-regression-revealjs.html#where-you-will-see-it",
+    "title": "7 · Correlation and least squares regression",
+    "section": "Where you will see it",
+    "text": "Where you will see it\n\nBaseline predictor before any complex model.\nTrend fitting and calibration.\nFeature screening in data science projects."
+  },
+  {
+    "objectID": "07-regression-revealjs.html#correlation",
+    "href": "07-regression-revealjs.html#correlation",
+    "title": "7 · Correlation and least squares regression",
+    "section": "Correlation",
+    "text": "Correlation\n\nDefinition 1 (Pearson correlation) \\[r=\\frac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}},\\quad S_{xy}=\\sum(x_i-\\bar x)(y_i-\\bar y).\\] Always \\(-1\\le r\\le1\\) by the Cauchy–Schwarz inequality, and \\(|r|=1\\) exactly when the points lie on a line.\n\nWhat \\(r\\) does not say: it measures only linear association, it is sensitive to outliers, and it does not establish causation."
+  },
+  {
+    "objectID": "07-regression-revealjs.html#least-squares-regression",
+    "href": "07-regression-revealjs.html#least-squares-regression",
+    "title": "7 · Correlation and least squares regression",
+    "section": "Least squares regression",
+    "text": "Least squares regression\nFirst principle. Choose the line \\(\\hat y=\\beta_0+\\beta_1x\\) that makes the squared vertical errors as small as possible: minimise \\(\\sum(y_i-\\beta_0-\\beta_1x_i)^2\\)."
+  },
+  {
+    "objectID": "07-regression-revealjs.html#three-views-of-the-same-answer",
+    "href": "07-regression-revealjs.html#three-views-of-the-same-answer",
+    "title": "7 · Correlation and least squares regression",
+    "section": "Three views of the same answer",
+    "text": "Three views of the same answer\n\nCalculus: the normal equations \\(X^TX\\beta=X^Ty\\).\nLinear algebra: \\(X\\hat\\beta\\) is the projection of \\(y\\) onto the column space of \\(X\\), so the residual is orthogonal to every column.\nSVD (chapter 3): \\(\\hat\\beta=X^+y=V\\Sigma^{-1}U^Ty\\). This is what lstsq and pinv compute, and it stays stable when \\(X^TX\\) is nearly singular."
+  },
+  {
+    "objectID": "07-regression-revealjs.html#least-squares-is-maximum-likelihood",
+    "href": "07-regression-revealjs.html#least-squares-is-maximum-likelihood",
+    "title": "7 · Correlation and least squares regression",
+    "section": "Least squares is maximum likelihood",
+    "text": "Least squares is maximum likelihood\n\nTheorem 2 (OLS = MLE under Gaussian noise) If \\(y=X\\beta+\\varepsilon\\) with independent \\(\\varepsilon_i\\sim N(0,\\sigma^2)\\), the log-likelihood is \\(-\\frac n2\\ln(2\\pi\\sigma^2)-\\frac1{2\\sigma^2}\\|y-X\\beta\\|^2\\). For any fixed \\(\\sigma^2\\), maximising over \\(\\beta\\) is exactly minimising \\(\\|y-X\\beta\\|^2\\).\n\nSeparately, the Gauss–Markov theorem says that for uncorrelated errors with equal variance, OLS is the best linear unbiased estimator, with no normality needed."
+  },
+  {
+    "objectID": "07-regression-revealjs.html#correlation-traps",
+    "href": "07-regression-revealjs.html#correlation-traps",
+    "title": "7 · Correlation and least squares regression",
+    "section": "Correlation traps",
+    "text": "Correlation traps\n\nu = np.linspace(-1, 1, 201)          # symmetric about 0\nprint(\"y = u^2 (perfect dependence), r =\", np.corrcoef(u, u**2)[0, 1].round(3))\na = rng.normal(size=30); b = a + rng.normal(size=30); print(\"clean r:\", np.corrcoef(a, b)[0, 1].round(3))\na[0], b[0] = 8, -8; print(\"one outlier, r:\", np.corrcoef(a, b)[0, 1].round(3))\n\ny = u^2 (perfect dependence), r = 0.0\nclean r: 0.753\none outlier, r: -0.291\n\n\n\nDraw the residuals on the board and ask “why squares, not absolute values?” Good answers: differentiable, a closed-form solution, the Gaussian-MLE link. Insist that students plot the data and the residuals before trusting \\(r\\) or \\(R^2\\): identical \\(r\\) can come from very different scatterplots (Anscombe’s quartet is a good extension). Extrapolating beyond the data range is the other recurring trap."
+  },
+  {
+    "objectID": "07-regression-revealjs.html#exercises",
+    "href": "07-regression-revealjs.html#exercises",
+    "title": "7 · Correlation and least squares regression",
+    "section": "Exercises",
+    "text": "Exercises\n\nExercise 1 Fit a line to \\(x=1,\\dots,6\\), \\(y=(3,5,7,8,11,12)\\) and give \\(r\\), \\(R^2\\) and the prediction at \\(x=7\\).\n\n\n\n\n\n\n\n\nSolution\n\n\n\\(\\bar x=3.5\\), \\(\\bar y=46/6\\approx7.667\\), \\(S_{xy}=32\\), \\(S_{xx}=17.5\\), \\(S_{yy}\\approx59.33\\). So \\(\\hat\\beta_1\\approx1.829\\), \\(\\hat\\beta_0\\approx1.267\\), \\(r\\approx0.993\\), \\(R^2\\approx0.986\\). At \\(x=7\\): \\(\\hat y\\approx14.07\\)."
+  },
+  {
+    "objectID": "07-regression-revealjs.html#key-takeaways",
+    "href": "07-regression-revealjs.html#key-takeaways",
+    "title": "7 · Correlation and least squares regression",
+    "section": "Key takeaways",
+    "text": "Key takeaways\n\n\\(r\\in[-1,1]\\) measures linear association only.\n\\(\\hat\\beta_1=S_{xy}/S_{xx}\\), \\(\\hat\\beta_0=\\bar y-\\hat\\beta_1\\bar x\\).\n\\(R^2=r^2\\) for simple regression.\nLeast squares is the MLE under Gaussian noise, and is solved stably by the SVD."
+  },
+  {
+    "objectID": "07-regression-revealjs.html#check-yourself",
+    "href": "07-regression-revealjs.html#check-yourself",
+    "title": "7 · Correlation and least squares regression",
+    "section": "Check yourself",
+    "text": "Check yourself\nIf \\(r=0\\), are \\(x\\) and \\(y\\) independent?\n\nNo. \\(y=x^2\\) on a symmetric range has \\(r\\approx0\\) but perfect dependence."
+  },
+  {
+    "objectID": "07-regression.html",
+    "href": "07-regression.html",
+    "title": "7 · Correlation and least squares regression",
+    "section": "",
+    "text": "Definition 1 (Pearson correlation) \\[r=\\frac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}},\\quad S_{xy}=\\sum(x_i-\\bar x)(y_i-\\bar y).\\] Always \\(-1\\le r\\le1\\) by the Cauchy–Schwarz inequality, and \\(|r|=1\\) exactly when the points lie on a line.\n\nWhat \\(r\\) does not say: it measures only linear association, it is sensitive to outliers, and it does not establish causation.",
+    "crumbs": [
+      "Session plan",
+      "Day 5 · Uncertainty and relationship",
+      "7 · Correlation and least squares regression"
+    ]
+  },
+  {
+    "objectID": "07-regression.html#correlation",
+    "href": "07-regression.html#correlation",
+    "title": "7 · Correlation and least squares regression",
+    "section": "",
+    "text": "Definition 1 (Pearson correlation) \\[r=\\frac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}},\\quad S_{xy}=\\sum(x_i-\\bar x)(y_i-\\bar y).\\] Always \\(-1\\le r\\le1\\) by the Cauchy–Schwarz inequality, and \\(|r|=1\\) exactly when the points lie on a line.\n\nWhat \\(r\\) does not say: it measures only linear association, it is sensitive to outliers, and it does not establish causation.",
+    "crumbs": [
+      "Session plan",
+      "Day 5 · Uncertainty and relationship",
+      "7 · Correlation and least squares regression"
+    ]
+  },
+  {
+    "objectID": "07-regression.html#least-squares-regression",
+    "href": "07-regression.html#least-squares-regression",
+    "title": "7 · Correlation and least squares regression",
+    "section": "Least squares regression",
+    "text": "Least squares regression\nFirst principle. Choose the line \\(\\hat y=\\beta_0+\\beta_1x\\) that makes the squared vertical errors as small as possible: minimise \\(\\sum(y_i-\\beta_0-\\beta_1x_i)^2\\).\n\nTheorem 1 (Simple linear regression) \\[\\hat\\beta_1=\\frac{S_{xy}}{S_{xx}}=r\\frac{s_y}{s_x},\\qquad\\hat\\beta_0=\\bar y-\\hat\\beta_1\\bar x.\\] In matrix form, with design matrix \\(X\\) (a column of ones and the predictors), the normal equations are \\(X^TX\\beta=X^Ty\\).\n\n\nProof. Set \\(\\partial/\\partial\\beta_0\\) and \\(\\partial/\\partial\\beta_1\\) of the sum of squares to zero. The first gives \\(\\bar y=\\beta_0+\\beta_1\\bar x\\). Substituting into the second gives \\(\\beta_1\\sum(x_i-\\bar x)^2=\\sum(x_i-\\bar x)(y_i-\\bar y)\\). In matrix form, the gradient of \\(\\|y-X\\beta\\|^2\\) is \\(-2X^T(y-X\\beta)\\), which vanishes at the normal equations.\n\nGoodness of fit. \\(R^2=1-\\dfrac{SSE}{SST}\\) where \\(SSE=\\sum(y_i-\\hat y_i)^2\\) and \\(SST=S_{yy}\\). For simple regression \\(R^2=r^2\\).\n\nExample 1 (By hand) \\(x=1,\\dots,5\\), \\(y=(2,4,5,4,5)\\). \\(\\bar x=3\\), \\(\\bar y=4\\), \\(S_{xy}=6\\), \\(S_{xx}=10\\), \\(S_{yy}=6\\). So \\(\\hat\\beta_1=0.6\\), \\(\\hat\\beta_0=4-1.8=2.2\\), \\(r=6/\\sqrt{60}\\approx0.775\\), \\(R^2=0.6\\).\n\n\nimport numpy as np, matplotlib.pyplot as plt\nfrom scipy import stats\nnp.set_printoptions(precision=4, suppress=True)\nx = np.array([1,2,3,4,5.]); y = np.array([2,4,5,4,5.])\nSxy = ((x-x.mean())*(y-y.mean())).sum(); Sxx = ((x-x.mean())**2).sum(); Syy = ((y-y.mean())**2).sum()\nb1 = Sxy/Sxx; b0 = y.mean() - b1*x.mean(); r = Sxy/np.sqrt(Sxx*Syy)\nprint(\"b0, b1:\", b0, b1, \"| r:\", round(r, 4), \"| r^2:\", round(r**2, 4))\nprint(\"scipy :\", stats.linregress(x, y)[:3])\nyhat = b0 + b1*x\nprint(\"R^2 = 1 - SSE/SST:\", round(1 - ((y-yhat)**2).sum()/Syy, 4))\n\nb0, b1: 2.2 0.6 | r: 0.7746 | r^2: 0.6\nscipy : (np.float64(0.6000000000000001), np.float64(2.1999999999999997), np.float64(0.7745966692414835))\nR^2 = 1 - SSE/SST: 0.6\n\n\n\nplt.scatter(x, y); plt.plot(x, yhat, \"k\"); plt.vlines(x, y, yhat, \"r\", lw=1); plt.show()\n\n\n\n\n\n\n\nFigure 1: Least squares line; red segments are the residuals whose squares are minimised.",
+    "crumbs": [
+      "Session plan",
+      "Day 5 · Uncertainty and relationship",
+      "7 · Correlation and least squares regression"
+    ]
+  },
+  {
+    "objectID": "07-regression.html#three-views-of-the-same-answer",
+    "href": "07-regression.html#three-views-of-the-same-answer",
+    "title": "7 · Correlation and least squares regression",
+    "section": "Three views of the same answer",
+    "text": "Three views of the same answer\n\nCalculus: the normal equations \\(X^TX\\beta=X^Ty\\).\nLinear algebra: \\(X\\hat\\beta\\) is the projection of \\(y\\) onto the column space of \\(X\\), so the residual is orthogonal to every column.\nSVD (chapter 3): \\(\\hat\\beta=X^+y=V\\Sigma^{-1}U^Ty\\). This is what lstsq and pinv compute, and it stays stable when \\(X^TX\\) is nearly singular.\n\n\nX = np.column_stack([np.ones_like(x), x])\nprint(\"normal eq:\", np.linalg.solve(X.T@X, X.T@y), \"| lstsq:\", np.linalg.lstsq(X, y, rcond=None)[0], \"| pinv:\", np.linalg.pinv(X)@y)\nprint(\"residual orthogonal to columns of X:\", np.allclose(X.T @ (y - X@np.linalg.solve(X.T@X, X.T@y)), 0))\n\nnormal eq: [2.2 0.6] | lstsq: [2.2 0.6] | pinv: [2.2 0.6]\nresidual orthogonal to columns of X: True",
+    "crumbs": [
+      "Session plan",
+      "Day 5 · Uncertainty and relationship",
+      "7 · Correlation and least squares regression"
+    ]
+  },
+  {
+    "objectID": "07-regression.html#least-squares-is-maximum-likelihood",
+    "href": "07-regression.html#least-squares-is-maximum-likelihood",
+    "title": "7 · Correlation and least squares regression",
+    "section": "Least squares is maximum likelihood",
+    "text": "Least squares is maximum likelihood\n\nTheorem 2 (OLS = MLE under Gaussian noise) If \\(y=X\\beta+\\varepsilon\\) with independent \\(\\varepsilon_i\\sim N(0,\\sigma^2)\\), the log-likelihood is \\(-\\frac n2\\ln(2\\pi\\sigma^2)-\\frac1{2\\sigma^2}\\|y-X\\beta\\|^2\\). For any fixed \\(\\sigma^2\\), maximising over \\(\\beta\\) is exactly minimising \\(\\|y-X\\beta\\|^2\\).\n\nSeparately, the Gauss–Markov theorem says that for uncorrelated errors with equal variance, OLS is the best linear unbiased estimator, with no normality needed.\n\nrng = np.random.default_rng(1)\nn = 300; true = np.array([1.5, -2.0, .7])\nXm = np.column_stack([np.ones(n), rng.normal(size=(n, 2))]); ym = Xm @ true + rng.normal(0, .5, n)\nfrom scipy.optimize import minimize\nmle = minimize(lambda b: .5*np.sum((ym - Xm@b)**2)/.25, np.zeros(3)).x\nprint(\"true:\", true, \"\\nOLS :\", np.linalg.lstsq(Xm, ym, rcond=None)[0], \"\\nMLE :\", mle)\n\ntrue: [ 1.5 -2.   0.7] \nOLS : [ 1.4658 -1.99    0.6938] \nMLE : [ 1.4658 -1.99    0.6938]",
+    "crumbs": [
+      "Session plan",
+      "Day 5 · Uncertainty and relationship",
+      "7 · Correlation and least squares regression"
+    ]
+  },
+  {
+    "objectID": "07-regression.html#correlation-traps",
+    "href": "07-regression.html#correlation-traps",
+    "title": "7 · Correlation and least squares regression",
+    "section": "Correlation traps",
+    "text": "Correlation traps\n\nu = np.linspace(-1, 1, 201)          # symmetric about 0\nprint(\"y = u^2 (perfect dependence), r =\", np.corrcoef(u, u**2)[0, 1].round(3))\na = rng.normal(size=30); b = a + rng.normal(size=30); print(\"clean r:\", np.corrcoef(a, b)[0, 1].round(3))\na[0], b[0] = 8, -8; print(\"one outlier, r:\", np.corrcoef(a, b)[0, 1].round(3))\n\ny = u^2 (perfect dependence), r = 0.0\nclean r: 0.753\none outlier, r: -0.291\n\n\n\n\n\n\n\n\nFacilitator note\n\n\n\nDraw the residuals on the board and ask “why squares, not absolute values?” Good answers: differentiable, a closed-form solution, the Gaussian-MLE link. Insist that students plot the data and the residuals before trusting \\(r\\) or \\(R^2\\): identical \\(r\\) can come from very different scatterplots (Anscombe’s quartet is a good extension). Extrapolating beyond the data range is the other recurring trap.",
+    "crumbs": [
+      "Session plan",
+      "Day 5 · Uncertainty and relationship",
+      "7 · Correlation and least squares regression"
+    ]
+  },
+  {
+    "objectID": "07-regression.html#exercises",
+    "href": "07-regression.html#exercises",
+    "title": "7 · Correlation and least squares regression",
+    "section": "Exercises",
+    "text": "Exercises\n\nExercise 1 Fit a line to \\(x=1,\\dots,6\\), \\(y=(3,5,7,8,11,12)\\) and give \\(r\\), \\(R^2\\) and the prediction at \\(x=7\\).\n\n\n\n\n\n\n\nSolution\n\n\n\n\n\n\\(\\bar x=3.5\\), \\(\\bar y=46/6\\approx7.667\\), \\(S_{xy}=32\\), \\(S_{xx}=17.5\\), \\(S_{yy}\\approx59.33\\). So \\(\\hat\\beta_1\\approx1.829\\), \\(\\hat\\beta_0\\approx1.267\\), \\(r\\approx0.993\\), \\(R^2\\approx0.986\\). At \\(x=7\\): \\(\\hat y\\approx14.07\\).\n\n\n\n\nExercise 2 Show that the least squares line always passes through \\((\\bar x,\\bar y)\\).\n\n\n\n\n\n\n\nSolution\n\n\n\n\n\nFrom the first normal equation, \\(\\bar y=\\hat\\beta_0+\\hat\\beta_1\\bar x\\).\n\n\n\n\nExercise 3 Ice cream sales and drowning deaths have a high positive correlation. Does ice cream cause drowning?\n\n\n\n\n\n\n\nSolution\n\n\n\n\n\nNo. Hot weather increases both. This is a confounder; correlation alone cannot show cause.",
+    "crumbs": [
+      "Session plan",
+      "Day 5 · Uncertainty and relationship",
+      "7 · Correlation and least squares regression"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Mathematics for AI and Data Science",
+    "section": "",
+    "text": "This site is a self-contained teaching aid for two modules of GNEST305 Introduction to Artificial Intelligence and Data Science: Module 2 (linear algebra, SVD, PCA), Module 3 (probability and statistics) and the data science process from Module 4.\nEvery topic follows the same five steps, so a faculty member can teach it straight from the page:",
+    "crumbs": [
+      "Session plan",
+      "Mathematics for AI and Data Science"
+    ]
+  },
+  {
+    "objectID": "index.html#the-five-threads",
+    "href": "index.html#the-five-threads",
+    "title": "Mathematics for AI and Data Science",
+    "section": "The five threads",
+    "text": "The five threads\n\n\n\nThread\nIdea\nChapters\n\n\n\n\nRepresentation\nData are matrices; decomposing them reveals structure\n1 to 4\n\n\nUncertainty\nData are random variables; estimate by MLE, update by Bayes\n5, 6\n\n\nRelationship\nQuantify linear association and model it\n7\n\n\nProcess\nProblem, data, model, evaluation, communication\n8\n\n\nPractice\nImplement everything in Colab\nNotebooks",
+    "crumbs": [
+      "Session plan",
+      "Mathematics for AI and Data Science"
+    ]
+  },
+  {
+    "objectID": "index.html#how-to-use-this-material",
+    "href": "index.html#how-to-use-this-material",
+    "title": "Mathematics for AI and Data Science",
+    "section": "How to use this material",
+    "text": "How to use this material\n\nTeaching: follow the session plan. Boxes marked Facilitator note contain timing, board work and common student mistakes.\nHands-on: open the matching notebook in Colab from the notebooks page. The notebooks are standalone and need no installation.\nAssessment: the question bank has Part A (3 marks) and Part B (9 marks) style questions with answer keys.\n\n\n\n\n\n\n\nFor the course owner\n\n\n\nEdit any .qmd file and re-render. Site structure lives in _quarto.yml, and the Colab links read your GitHub user and repo name from _variables.yml. See the README for the three-step publish process.",
+    "crumbs": [
+      "Session plan",
+      "Mathematics for AI and Data Science"
+    ]
+  },
+  {
+    "objectID": "plan.html",
+    "href": "plan.html",
+    "title": "Session plan",
+    "section": "",
+    "text": "By the end of Day 4 and Day 5 a faculty member can:\n\nexplain data as a matrix and a decomposition as a change of viewpoint (CO2);\ncompute and interpret spectral decomposition, SVD and PCA, by hand for 2×2 cases and in Python (CO2);\napply Bayes’ theorem and maximum likelihood, and explain what each assumes (CO3);\nfit and interpret a least squares line and a correlation coefficient (CO3);\nrun the data science process on a real dataset, avoiding test-set leakage (CO4).",
+    "crumbs": [
+      "Session plan"
+    ]
+  },
+  {
+    "objectID": "plan.html#outcomes",
+    "href": "plan.html#outcomes",
+    "title": "Session plan",
+    "section": "",
+    "text": "By the end of Day 4 and Day 5 a faculty member can:\n\nexplain data as a matrix and a decomposition as a change of viewpoint (CO2);\ncompute and interpret spectral decomposition, SVD and PCA, by hand for 2×2 cases and in Python (CO2);\napply Bayes’ theorem and maximum likelihood, and explain what each assumes (CO3);\nfit and interpret a least squares line and a correlation coefficient (CO3);\nrun the data science process on a real dataset, avoiding test-set leakage (CO4).",
+    "crumbs": [
+      "Session plan"
+    ]
+  },
+  {
+    "objectID": "plan.html#schedule",
+    "href": "plan.html#schedule",
+    "title": "Session plan",
+    "section": "Schedule",
+    "text": "Schedule\nTimings are suggestions for a 90-minute lecture and a 90-minute lab. Change them to suit your session.\n\n\n\nDay\nSession 1 (lecture)\nSession 2 (hands-on)\n\n\n\n\n4\n1 Representation (20 min), 2 Spectral (25), 3 SVD (30), 4 PCA (15 and discussion)\nNotebook 1: decomposition and PCA\n\n\n5\n5 Probability and Bayes (30), 6 MLE (25), 7 Correlation and regression (25), 8 Process (10)\nNotebooks 2, 3 and 4\n\n\n\n\n\n\n\n\n\nFacilitator note: how the two days connect\n\n\n\nDay 4 ends with PCA, which is an SVD of centred data. Day 5 reuses it: least squares is solved with the SVD, and least squares is itself the MLE under Gaussian noise. Say this out loud at the start of Day 5; it turns eight topics into one story.",
+    "crumbs": [
+      "Session plan"
+    ]
+  },
+  {
+    "objectID": "plan.html#suggested-teaching-method",
+    "href": "plan.html#suggested-teaching-method",
+    "title": "Session plan",
+    "section": "Suggested teaching method",
+    "text": "Suggested teaching method\n\nPose a question first (Why do two positive tests change the answer? Why does a photo compress?).\nDerive the idea on the board using the worked example in the chapter.\nRun the code live, changing one thing and predicting the result before running.\nHand over to the exercises; solutions are collapsed on purpose.",
+    "crumbs": [
+      "Session plan"
+    ]
+  },
+  {
+    "objectID": "plan.html#prerequisites",
+    "href": "plan.html#prerequisites",
+    "title": "Session plan",
+    "section": "Prerequisites",
+    "text": "Prerequisites\nMatrix multiplication, determinants, basic calculus (derivative, partial derivative), and Python with NumPy at the level of arrays and indexing.",
+    "crumbs": [
+      "Session plan"
+    ]
+  },
+  {
+    "objectID": "references.html",
+    "href": "references.html",
+    "title": "References",
+    "section": "",
+    "text": "G. Strang, Introduction to Linear Algebra, 6th ed., Wellesley-Cambridge Press, 2023. (Chapters 1 to 4: spectral decomposition, SVD.)\nA. Géron, Hands-on Machine Learning with Scikit-Learn, Keras, and TensorFlow, 2nd ed., O’Reilly. (Module 1, PCA.)\nM. P. Deisenroth, A. A. Faisal, C. S. Ong, Mathematics for Machine Learning, Cambridge University Press, 2020.\nS. C. Gupta and V. K. Kapoor, Fundamentals of Mathematical Statistics, 9th ed., Sultan Chand and Sons, 2020. (Module 3.)\nD. Cielen and A. Meysman, Introducing Data Science, Simon and Schuster, 2016. (Module 4.)",
+    "crumbs": [
+      "Session plan",
+      "Resources",
+      "References"
+    ]
+  },
+  {
+    "objectID": "references.html#textbooks-in-the-syllabus",
+    "href": "references.html#textbooks-in-the-syllabus",
+    "title": "References",
+    "section": "",
+    "text": "G. Strang, Introduction to Linear Algebra, 6th ed., Wellesley-Cambridge Press, 2023. (Chapters 1 to 4: spectral decomposition, SVD.)\nA. Géron, Hands-on Machine Learning with Scikit-Learn, Keras, and TensorFlow, 2nd ed., O’Reilly. (Module 1, PCA.)\nM. P. Deisenroth, A. A. Faisal, C. S. Ong, Mathematics for Machine Learning, Cambridge University Press, 2020.\nS. C. Gupta and V. K. Kapoor, Fundamentals of Mathematical Statistics, 9th ed., Sultan Chand and Sons, 2020. (Module 3.)\nD. Cielen and A. Meysman, Introducing Data Science, Simon and Schuster, 2016. (Module 4.)",
+    "crumbs": [
+      "Session plan",
+      "Resources",
+      "References"
+    ]
+  },
+  {
+    "objectID": "references.html#video-lectures",
+    "href": "references.html#video-lectures",
+    "title": "References",
+    "section": "Video lectures",
+    "text": "Video lectures\n\nNPTEL course 106106198: https://archive.nptel.ac.in/courses/106/106/106106198/\nMIT 18.06, lecture 29, singular value decomposition: https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-29-singular-value-decomposition/\nMIT 18.650, statistics for applications: https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/resources/lecture-19-video/",
+    "crumbs": [
+      "Session plan",
+      "Resources",
+      "References"
+    ]
+  }
+]

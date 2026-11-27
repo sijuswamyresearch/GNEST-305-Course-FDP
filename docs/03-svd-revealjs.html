@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/tabby.min.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-e1a5c8363afafaef2c763b6775fbf3ca.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.7.31">
+
+  <meta name="author" content="Faculty development programme · GNEST305">
+  <title>Mathematics for AI and Data Science – 3 · Singular value decomposition</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="site_libs/revealjs/dist/reveal.css">
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-ca35163bc723d70c3e8a66fca6d0e74c.css">
+  <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="site_libs/revealjs/plugin/reveal-chalkboard/font-awesome/css/all.css" rel="stylesheet">
+  <link href="site_libs/revealjs/plugin/reveal-chalkboard/style.css" rel="stylesheet">
+  <link href="site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">3 · Singular value decomposition</h1>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Faculty development programme · GNEST305 
+</div>
+</div>
+</div>
+
+</section>
+<section id="todays-question" class="slide level2">
+<h2>Today’s question</h2>
+<p>A photo of 427 × 640 pixels is 273,280 numbers. Can we describe it with far fewer and still recognise it?</p>
+</section>
+<section id="where-you-will-see-it" class="slide level2">
+<h2>Where you will see it</h2>
+<ul>
+<li><strong>Image and data compression</strong> (this chapter).</li>
+<li><strong>Noise reduction:</strong> drop the small singular values.</li>
+<li><strong>Latent semantic analysis</strong> and <strong>recommender systems</strong> use low-rank factors of a large table.</li>
+<li><strong>Least squares</strong> via the pseudo-inverse.</li>
+</ul>
+</section>
+<section id="first-principle" class="slide level2">
+<h2>First principle</h2>
+<p>Spectral decomposition needs a square symmetric matrix, and data matrices are rectangular. The trick: <span class="math inline">\(A^TA\)</span> is always square, symmetric and positive semi-definite, so the spectral theorem applies to it. Its eigenvectors <span class="math inline">\(v_i\)</span> are the input directions, <span class="math inline">\(\sigma_i=\sqrt{\lambda_i}\)</span> are the stretch factors, and <span class="math inline">\(u_i=Av_i/\sigma_i\)</span> are the output directions.</p>
+</section>
+<section class="slide level2">
+<h2>Theorem</h2>
+<div id="thm-svd" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 1 (Singular value decomposition)</strong></span> Every real <span class="math inline">\(m\times n\)</span> matrix can be written <span class="math inline">\(A=U\Sigma V^T\)</span> where <span class="math inline">\(U\)</span> (<span class="math inline">\(m\times m\)</span>) and <span class="math inline">\(V\)</span> (<span class="math inline">\(n\times n\)</span>) are orthogonal and <span class="math inline">\(\Sigma\)</span> is diagonal with <span class="math inline">\(\sigma_1\ge\sigma_2\ge\dots\ge0\)</span>. The number of nonzero <span class="math inline">\(\sigma_i\)</span> is <span class="math inline">\(\operatorname{rank}A\)</span>. Equivalently <span class="math inline">\(A=\sum_{i=1}^r\sigma_iu_iv_i^T\)</span>.</p>
+</div>
+</section>
+<section class="slide level2">
+<h2>Proof</h2>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em>. </span><em>Why the construction works.</em> Let <span class="math inline">\(A^TAv_j=\lambda_jv_j\)</span> with orthonormal <span class="math inline">\(v_j\)</span> and <span class="math inline">\(\sigma_j=\sqrt{\lambda_j}&gt;0\)</span>. Define <span class="math inline">\(u_j=Av_j/\sigma_j\)</span>. Then <span class="math display">\[u_i^Tu_j=\frac{v_i^TA^TAv_j}{\sigma_i\sigma_j}=\frac{\lambda_j\,v_i^Tv_j}{\sigma_i\sigma_j}=\delta_{ij},\]</span> so the <span class="math inline">\(u_j\)</span> are orthonormal, and <span class="math inline">\(Av_j=\sigma_ju_j\)</span> for each <span class="math inline">\(j\)</span> is the statement <span class="math inline">\(AV=U\Sigma\)</span>.</p>
+</div>
+</section>
+<section class="slide level2">
+<h2>Worked example</h2>
+<div id="exm-svd" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1 (A 2×2 by hand)</strong></span> <span class="math inline">\(A=\begin{bmatrix}2&amp;2\\-1&amp;1\end{bmatrix}\)</span>. <span class="math inline">\(A^TA=\begin{bmatrix}5&amp;3\\3&amp;5\end{bmatrix}\)</span> has <span class="math inline">\(\lambda=8,2\)</span> and <span class="math inline">\(v_1=\tfrac1{\sqrt2}(1,1)\)</span>, <span class="math inline">\(v_2=\tfrac1{\sqrt2}(1,-1)\)</span>. So <span class="math inline">\(\sigma_1=2\sqrt2\)</span>, <span class="math inline">\(u_1=Av_1/\sigma_1=(1,0)\)</span>, and <span class="math inline">\(\sigma_2=\sqrt2\)</span>, <span class="math inline">\(u_2=(0,-1)\)</span>. Check: <span class="math inline">\(\sigma_1\sigma_2=4=|\det A|\)</span>.</p>
+</div>
+</section>
+<section class="slide level2">
+<h2>In Python</h2>
+<div id="4f7c40e9" class="cell" data-execution_count="1">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a></a><span class="im">import</span> numpy <span class="im">as</span> np, matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-2"><a></a>np.set_printoptions(precision<span class="op">=</span><span class="dv">4</span>, suppress<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-3"><a></a>A <span class="op">=</span> np.array([[<span class="fl">2.</span>,<span class="fl">2.</span>],[<span class="op">-</span><span class="fl">1.</span>,<span class="fl">1.</span>]])</span>
+<span id="cb1-4"><a></a>lam, V <span class="op">=</span> np.linalg.eigh(A.T <span class="op">@</span> A)</span>
+<span id="cb1-5"><a></a>o <span class="op">=</span> lam.argsort()[::<span class="op">-</span><span class="dv">1</span>]<span class="op">;</span> lam, V <span class="op">=</span> lam[o], V[:, o]</span>
+<span id="cb1-6"><a></a>sigma <span class="op">=</span> np.sqrt(lam)<span class="op">;</span> U <span class="op">=</span> (A <span class="op">@</span> V) <span class="op">/</span> sigma</span>
+<span id="cb1-7"><a></a><span class="bu">print</span>(<span class="st">"sigma:"</span>, sigma, <span class="st">"| 2*sqrt(2), sqrt(2):"</span>, <span class="dv">2</span><span class="op">*</span>np.sqrt(<span class="dv">2</span>), np.sqrt(<span class="dv">2</span>))</span>
+<span id="cb1-8"><a></a><span class="bu">print</span>(<span class="st">"A = U S V^T:"</span>, np.allclose(U <span class="op">@</span> np.diag(sigma) <span class="op">@</span> V.T, A))</span>
+<span id="cb1-9"><a></a><span class="bu">print</span>(<span class="st">"matches np.linalg.svd:"</span>, np.allclose(sigma, np.linalg.svd(A)[<span class="dv">1</span>]))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>sigma: [2.8284 1.4142] | 2*sqrt(2), sqrt(2): 2.8284271247461903 1.4142135623730951
+A = U S V^T: True
+matches np.linalg.svd: True</code></pre>
+</div>
+</div>
+</section>
+<section id="relationship-to-what-you-already-know" class="slide level2">
+<h2>Relationship to what you already know</h2>
+<ul>
+<li>If <span class="math inline">\(A\)</span> is symmetric positive semi-definite, the SVD is the spectral decomposition.</li>
+<li>If <span class="math inline">\(A\)</span> is symmetric with some negative eigenvalues, <span class="math inline">\(\sigma_i=|\lambda_i|\)</span>.</li>
+<li><span class="math inline">\(\|A\|_F^2=\sum\sigma_i^2\)</span> and <span class="math inline">\(\operatorname{rank}A\)</span> = number of nonzero <span class="math inline">\(\sigma_i\)</span>.</li>
+<li>The pseudo-inverse is <span class="math inline">\(A^+=V\Sigma^{+}U^T\)</span>, which is how least squares is solved (<a href="./07-regression.html">chapter 7</a>).</li>
+</ul>
+</section>
+<section id="low-rank-approximation" class="slide level2">
+<h2>Low-rank approximation</h2>
+<div id="thm-eckart" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 2 (Eckart–Young)</strong></span> Let <span class="math inline">\(A_k=\sum_{i=1}^k\sigma_iu_iv_i^T\)</span>. Among all matrices of rank at most <span class="math inline">\(k\)</span>, <span class="math inline">\(A_k\)</span> minimises <span class="math inline">\(\|A-B\|_F\)</span> (and <span class="math inline">\(\|A-B\|_2\)</span>), and <span class="math display">\[\|A-A_k\|_F=\sqrt{\sigma_{k+1}^2+\dots+\sigma_r^2},\qquad \|A-A_k\|_2=\sigma_{k+1}.\]</span></p>
+</div>
+<p>Storing <span class="math inline">\(A_k\)</span> needs <span class="math inline">\(k(m+n+1)\)</span> numbers instead of <span class="math inline">\(mn\)</span>. This is why a photograph, whose singular values fall off fast, compresses well.</p>
+</section>
+<section class="slide level2">
+<h2>In Python</h2>
+<div id="cell-fig-compress" class="cell" data-execution_count="2">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a></a><span class="im">from</span> sklearn.datasets <span class="im">import</span> load_sample_image</span>
+<span id="cb3-2"><a></a>img <span class="op">=</span> load_sample_image(<span class="st">"china.jpg"</span>).mean(axis<span class="op">=</span><span class="dv">2</span>) <span class="op">/</span> <span class="fl">255.0</span></span>
+<span id="cb3-3"><a></a>m, n <span class="op">=</span> img.shape</span>
+<span id="cb3-4"><a></a>U, s, Vt <span class="op">=</span> np.linalg.svd(img, full_matrices<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb3-5"><a></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">4</span>, figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="fl">3.2</span>))</span>
+<span id="cb3-6"><a></a>ax[<span class="dv">0</span>].imshow(img, cmap<span class="op">=</span><span class="st">"gray"</span>)<span class="op">;</span> ax[<span class="dv">0</span>].set_title(<span class="st">"original"</span>)</span>
+<span id="cb3-7"><a></a><span class="cf">for</span> a, k <span class="kw">in</span> <span class="bu">zip</span>(ax[<span class="dv">1</span>:], [<span class="dv">5</span>, <span class="dv">20</span>, <span class="dv">60</span>]):</span>
+<span id="cb3-8"><a></a>    Ak <span class="op">=</span> (U[:, :k] <span class="op">*</span> s[:k]) <span class="op">@</span> Vt[:k]</span>
+<span id="cb3-9"><a></a>    a.imshow(Ak, cmap<span class="op">=</span><span class="st">"gray"</span>)<span class="op">;</span> a.set_title(<span class="ss">f"k=</span><span class="sc">{</span>k<span class="sc">}</span><span class="ss">, storage </span><span class="sc">{</span>k<span class="op">*</span>(m<span class="op">+</span>n<span class="op">+</span><span class="dv">1</span>)<span class="op">/</span>(m<span class="op">*</span>n)<span class="sc">:.0%}</span><span class="ss">"</span>)</span>
+<span id="cb3-10"><a></a>    <span class="bu">print</span>(<span class="ss">f"k=</span><span class="sc">{</span>k<span class="sc">:3d}</span><span class="ss"> error </span><span class="sc">{</span>np<span class="sc">.</span>linalg<span class="sc">.</span>norm(img<span class="op">-</span>Ak,<span class="st">'fro'</span>)<span class="sc">:.4f}</span><span class="ss">  Eckart-Young </span><span class="sc">{</span>np<span class="sc">.</span>sqrt((s[k:]<span class="op">**</span><span class="dv">2</span>).<span class="bu">sum</span>())<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb3-11"><a></a><span class="cf">for</span> a <span class="kw">in</span> ax: a.axis(<span class="st">"off"</span>)</span>
+<span id="cb3-12"><a></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>k=  5 error 62.9938  Eckart-Young 62.9938
+k= 20 error 46.6532  Eckart-Young 46.6532
+k= 60 error 32.7235  Eckart-Young 32.7235</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div id="fig-compress" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-compress-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img data-src="03-svd_files/figure-html/fig-compress-output-2.png" width="912" height="169">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-compress-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Rank-k approximations of a 427 × 640 grayscale image.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+<h2>In Python</h2>
+<div id="cell-fig-spectrum" class="cell" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a></a>plt.semilogy(s)<span class="op">;</span> plt.xlabel(<span class="st">"i"</span>)<span class="op">;</span> plt.ylabel(<span class="vs">r"</span><span class="dv">$\s</span><span class="vs">igma_i</span><span class="dv">$</span><span class="vs">"</span>)<span class="op">;</span> plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="fig-spectrum" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-spectrum-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img data-src="03-svd_files/figure-html/fig-spectrum-output-1.png" width="599" height="429">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-spectrum-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Singular values of the image on a log scale. Fast decay means the image is close to low rank.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>Two mistakes recur. (1) Students compute <span class="math inline">\(U\)</span> from <span class="math inline">\(AA^T\)</span> and <span class="math inline">\(V\)</span> from <span class="math inline">\(A^TA\)</span> independently, and get sign mismatches. Always get <span class="math inline">\(u_i\)</span> from <span class="math inline">\(Av_i/\sigma_i\)</span>. (2) Students confuse singular values with eigenvalues: <span class="math inline">\(\sigma_i^2\)</span> are the eigenvalues of <span class="math inline">\(A^TA\)</span>. The “rank-<span class="math inline">\(k\)</span> by truncation” idea is the single most important takeaway for PCA next.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="exercises" class="slide level2">
+<h2>Exercises</h2>
+<div id="exr-svd-hand" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 1</strong></span> Find the SVD of <span class="math inline">\(A=\begin{bmatrix}3&amp;0\\4&amp;5\end{bmatrix}\)</span>.</p>
+</div>
+<div class="fragment">
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Solution</strong></p>
+</div>
+<div class="callout-content">
+<p><span class="math inline">\(A^TA=\begin{bmatrix}25&amp;20\\20&amp;25\end{bmatrix}\)</span> has <span class="math inline">\(\lambda=45,5\)</span>, so <span class="math inline">\(\sigma=3\sqrt5,\sqrt5\)</span> (product 15 = <span class="math inline">\(|\det A|\)</span>). <span class="math inline">\(v_1=\tfrac1{\sqrt2}(1,1)\)</span>, <span class="math inline">\(v_2=\tfrac1{\sqrt2}(1,-1)\)</span>. Then <span class="math inline">\(u_1=Av_1/\sigma_1=\tfrac1{\sqrt{10}}(1,3)\)</span> and <span class="math inline">\(u_2=Av_2/\sigma_2=\tfrac1{\sqrt{10}}(3,-1)\)</span>. Check <span class="math inline">\(u_1\cdot u_2=0\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+<h2>Exercise</h2>
+<div id="exr-rank1" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 2</strong></span> Show that <span class="math inline">\(A=\begin{bmatrix}1&amp;2\\2&amp;4\end{bmatrix}\)</span> has rank 1 and find its only nonzero singular value.</p>
+</div>
+<div class="fragment">
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Solution</strong></p>
+</div>
+<div class="callout-content">
+<p>Row 2 is twice row 1. <span class="math inline">\(A^TA=\begin{bmatrix}5&amp;10\\10&amp;20\end{bmatrix}\)</span> has trace 25 and determinant 0, so <span class="math inline">\(\lambda=25,0\)</span> and <span class="math inline">\(\sigma_1=5\)</span>. Check: <span class="math inline">\(\|A\|_F^2=1+4+4+16=25=\sigma_1^2\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2">
+<h2>Exercise</h2>
+<div id="exr-image" class="theorem exercise">
+<p><span class="theorem-title"><strong>Exercise 3</strong></span> In the image example, find the smallest <span class="math inline">\(k\)</span> so that <span class="math inline">\(\sum_{i\le k}\sigma_i^2\ge0.9\sum_i\sigma_i^2\)</span>.</p>
+</div>
+<div class="fragment">
+<div class="callout callout-tip callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Solution</strong></p>
+</div>
+<div class="callout-content">
+<div class="sourceCode" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a></a>energy <span class="op">=</span> np.cumsum(s<span class="op">**</span><span class="dv">2</span>) <span class="op">/</span> np.<span class="bu">sum</span>(s<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb6-2"><a></a>k <span class="op">=</span> <span class="bu">int</span>(np.searchsorted(energy, <span class="fl">0.9</span>) <span class="op">+</span> <span class="dv">1</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="key-takeaways" class="slide level2">
+<h2>Key takeaways</h2>
+<ul>
+<li><span class="math inline">\(A=U\Sigma V^T=\sum_i\sigma_iu_iv_i^T\)</span> exists for every matrix.</li>
+<li><span class="math inline">\(\sigma_i=\sqrt{\lambda_i(A^TA)}\)</span> and <span class="math inline">\(u_i=Av_i/\sigma_i\)</span>.</li>
+<li>Eckart–Young: truncating after <span class="math inline">\(k\)</span> terms is the best rank-<span class="math inline">\(k\)</span> approximation.</li>
+<li>Rank-<span class="math inline">\(k\)</span> storage is <span class="math inline">\(k(m+n+1)\)</span> numbers instead of <span class="math inline">\(mn\)</span>.</li>
+</ul>
+</section>
+<section id="check-yourself" class="slide level2">
+<h2>Check yourself</h2>
+<p>A matrix has singular values <span class="math inline">\(4, 3, 0\)</span>. What is its rank, and the Frobenius error of its best rank-1 approximation?</p>
+<div class="fragment">
+<p>Rank 2. Error <span class="math inline">\(=\sqrt{3^2+0^2}=3\)</span>.</p>
+</div>
+
+
+</section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+<p>AI and Data Science FDP</p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="site_libs/revealjs/plugin/reveal-chalkboard/plugin.js"></script>
+  <script src="site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleChalkboard(event)\"><kbd>b</kbd> Toggle Chalkboard</a></li>\n<li class=\"slide-tool-item\" data-item=\"6\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleNotesCanvas(event)\"><kbd>c</kbd> Toggle Notes Canvas</a></li>\n<li class=\"slide-tool-item\" data-item=\"7\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.downloadDrawings(event)\"><kbd>d</kbd> Download Drawings</a></li>\n<li class=\"slide-tool-item\" data-item=\"8\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'chalkboard': {"buttons":true},
+'smaller': true,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, RevealChalkboard, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+            const codeEl = trigger.previousElementSibling.cloneNode(true);
+            for (const childEl of codeEl.children) {
+              if (isCodeAnnotation(childEl)) {
+                childEl.remove();
+              }
+            }
+            return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
