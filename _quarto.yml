@@ -5,14 +5,14 @@ project:
     - "*.qmd"              # only .qmd pages are rendered; notebooks are copied untouched
   resources:
     - "notebooks/*.ipynb"  # keeps the Colab notebooks downloadable from the site
-
+  output-dir: docs
 website:
   title: "Mathematics for AI and Data Science"
   description: "FDP teaching aid for GNEST305, Days 4 and 5"
   page-navigation: true
   back-to-top-navigation: true
-  # repo-url: https://github.com/YOUR-USER/YOUR-REPO     # uncomment to show "Edit this page" links
-  # repo-actions: [edit, issue]
+  repo-url: https://github.com/sijuswamyresearch/GNEST-305-Course-FDP     # uncomment to show "Edit this page" links
+  repo-actions: [edit, issue]
   navbar:
     left:
       - text: "Session plan"
