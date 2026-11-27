@@ -1,0 +1,159 @@
+---
+title: "4 · Principal component analysis"
+format:
+  html: default
+  revealjs:
+    output-file: 04-pca-revealjs.html
+---
+
+::::: {.content-visible when-format="revealjs"}
+## Today's question
+
+Iris flowers have 4 measurements each. Can we see their structure on a 2-D page without losing what matters?
+
+## Where you will see it
+
+- **Visualisation** of high-dimensional data.
+- **Pre-processing** to remove redundant features before a model.
+- **Compression and denoising.**
+- **Eigenfaces:** PCA applied to face images.
+:::::
+
+## First principle
+
+High-dimensional data often vary a lot along a few directions and little along the rest. PCA finds those directions so that we can keep the informative ones. "Informative" here means "has large variance", which is an assumption, not a law.
+
+Take centred data $X_c$ ($n\times d$, each column has mean 0). For a unit vector $w$, the projected values $X_cw$ have variance $w^TSw$, where $S=\frac1{n-1}X_c^TX_c$ is the covariance matrix.
+
+::: {#thm-pca}
+## First principal component
+The unit vector maximising $w^TSw$ is an eigenvector of $S$ with the largest eigenvalue $\lambda_1$, and the maximum variance is $\lambda_1$. The next component maximises variance among directions orthogonal to the first, and so on.
+:::
+
+::: {.proof}
+Maximise $w^TSw-\lambda(w^Tw-1)$ (Lagrange multiplier for $\|w\|=1$). Setting the gradient to zero gives $Sw=\lambda w$. At such a $w$, $w^TSw=\lambda w^Tw=\lambda$, so the largest value is the largest eigenvalue. Orthogonality of later components follows from the spectral theorem ([chapter 2](02-spectral.qmd)).
+:::
+
+## PCA is the SVD of centred data
+
+If $X_c=U\Sigma V^T$ then $S=V\frac{\Sigma^2}{n-1}V^T$. So the principal directions are the columns of $V$, the variances are $\lambda_i=\sigma_i^2/(n-1)$, and the scores (coordinates in the new basis) are $X_cV=U\Sigma$.
+
+$$\text{explained variance ratio}_i=\frac{\lambda_i}{\sum_j\lambda_j}.$$
+
+Keeping $k$ components, the mean squared reconstruction error is the sum of the discarded variances (this is Eckart–Young again).
+
+## Algorithm
+
+1. Centre each column (and divide by its standard deviation if the units differ).
+2. Compute the SVD of the centred matrix, or the eigendecomposition of $S$.
+3. Choose $k$ from the explained variance (for example, enough to reach 90% to 95%) or a scree plot.
+4. Project: $Z=X_cV_k$. Reconstruct: $\hat X=ZV_k^T+\text{mean}$.
+
+::: {#exm-pca}
+## By hand
+Points $(1,1),(2,3),(3,2),(4,4)$. Mean $(2.5,2.5)$. Centred: $(-1.5,-1.5),(-.5,.5),(.5,-.5),(1.5,1.5)$. Then $S=\frac13\begin{bmatrix}5&4\\4&5\end{bmatrix}$ with eigenvalues $\frac13(9)=3$ and $\frac13(1)=\frac13$. PC1 is $\tfrac1{\sqrt2}(1,1)$ and explains $3/(3+\tfrac13)=90\%$ of the variance.
+:::
+
+```{python}
+import numpy as np, matplotlib.pyplot as plt
+np.set_printoptions(precision=4, suppress=True)
+P = np.array([[1,1],[2,3],[3,2],[4,4.]])
+Pc = P - P.mean(axis=0)
+S = Pc.T @ Pc / (len(P) - 1)
+lam, W = np.linalg.eigh(S)
+print("S =\n", S); print("eigenvalues:", lam[::-1], "| PC1 share:", lam.max() / lam.sum())
+print("PC1 direction:", W[:, -1])
+```
+
+## On a real dataset: Iris
+
+```{python}
+#| label: fig-iris
+#| fig-cap: "Iris projected on its first two principal components (left) and the scree plot (right)."
+from sklearn.datasets import load_iris
+from sklearn.decomposition import PCA
+iris = load_iris(); X, y = iris.data, iris.target
+Xc = X - X.mean(axis=0)
+S = Xc.T @ Xc / (len(X) - 1)
+lam, W = np.linalg.eigh(S); o = lam.argsort()[::-1]; lam, W = lam[o], W[:, o]
+ratio = lam / lam.sum()
+U, s, Vt = np.linalg.svd(Xc, full_matrices=False)
+pca = PCA().fit(X)
+print("eigen route :", ratio)
+print("SVD route   :", s**2 / (len(X) - 1) / lam.sum())
+print("scikit-learn:", pca.explained_variance_ratio_)
+print("directions agree up to sign:", np.allclose(np.abs(pca.components_), np.abs(W.T)))
+Z = Xc @ W[:, :2]
+fig, ax = plt.subplots(1, 2, figsize=(10, 3.8))
+ax[0].scatter(Z[:, 0], Z[:, 1], c=y); ax[0].set_xlabel("PC1"); ax[0].set_ylabel("PC2")
+ax[1].bar(range(1, 5), ratio); ax[1].plot(range(1, 5), ratio.cumsum(), "k-o"); ax[1].set_xlabel("component")
+plt.show()
+```
+
+## Scaling matters
+
+```{python}
+from sklearn.datasets import load_wine
+from sklearn.preprocessing import StandardScaler
+Xw = load_wine().data
+raw = PCA(2).fit(Xw); std = PCA(2).fit(StandardScaler().fit_transform(Xw))
+print("raw       :", raw.explained_variance_ratio_, "| PC1 loads mostly on feature", np.abs(raw.components_[0]).argmax())
+print("standardised:", std.explained_variance_ratio_, "| PC1 loadings spread over", (np.abs(std.components_[0]) > .2).sum(), "features")
+```
+
+Without standardising, the feature with the largest numeric scale (proline, in the hundreds to thousands) dominates PC1 and PCA merely rediscovers units.
+
+## Limits of PCA
+
+- It finds **linear** structure only.
+- Large variance is not the same as usefulness for a task. A low-variance direction can separate classes perfectly.
+- It is sensitive to outliers because it uses variance.
+- Components are hard to interpret when many features load on each one.
+- Eigenvector signs are arbitrary; do not compare signs across runs.
+
+::: {.callout-note .facilitator}
+## Facilitator note
+Do the 4-point example on the board and *then* show it in code, so the code feels like a check and not magic. Ask: "If I rescale the second column by 1000, what happens to PC1?" The wine example answers it. Link back: PCA is the SVD of centred data, so everything from chapter 3 (truncation, Eckart–Young) applies.
+:::
+
+## Exercises
+
+::: {#exr-pca-cov}
+A covariance matrix is $S=\begin{bmatrix}4&2\\2&3\end{bmatrix}$. Find the variance explained by PC1.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+Trace 7, determinant 8, so $\lambda=\frac{7\pm\sqrt{17}}2\approx5.56,\,1.44$. PC1 explains $5.56/7\approx79\%$.
+:::
+
+::: {#exr-pca-k}
+Use `load_digits` to find how many components capture 95% of the variance of the 64 pixel features.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+```python
+from sklearn.datasets import load_digits
+PCA(n_components=0.95).fit(load_digits().data).n_components_
+```
+This is far fewer than 64 because neighbouring pixels are strongly correlated.
+:::
+
+::::: {.content-visible when-format="revealjs"}
+## Key takeaways
+
+- PCA is the SVD of centred data.
+- Variance along component $i$ is $\sigma_i^2/(n-1)$; the explained ratio is $\lambda_i/\sum\lambda_j$.
+- Standardise features that have different units.
+- PCA is linear and variance-based; large variance is not the same as usefulness.
+
+## Check yourself
+
+Your columns are in kilometres, grams and rupees. What do you do before PCA?
+
+::: {.fragment}
+Standardise each column, otherwise the largest numeric scale dominates PC1.
+:::
+:::::
+

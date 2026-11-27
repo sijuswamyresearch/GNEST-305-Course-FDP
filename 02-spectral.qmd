@@ -1,0 +1,112 @@
+---
+title: "2 · Spectral decomposition"
+format:
+  html: default
+  revealjs:
+    output-file: 02-spectral-revealjs.html
+---
+
+::::: {.content-visible when-format="revealjs"}
+## Today's questions
+
+- Why start with *symmetric* matrices?
+- How can a matrix be written as a sum of simple rank-one pieces?
+
+## Where you will see it
+
+- **Covariance matrices** are symmetric, so this is the engine of PCA.
+- **Quadratic forms** $x^TAx$ and positive definiteness.
+- **Optimisation:** a positive definite Hessian means a minimum.
+:::::
+
+## First principle
+
+If a matrix only stretches along a few perpendicular directions, then in those directions its action is trivial. Change to that coordinate system, scale, change back. That is $A=Q\Lambda Q^T$.
+
+::: {#thm-spectral}
+## Spectral theorem
+Let $A$ be a real symmetric $n\times n$ matrix. Then all eigenvalues are real, eigenvectors for different eigenvalues are orthogonal, and
+$$A=Q\Lambda Q^T=\sum_{i=1}^n\lambda_i\,q_iq_i^T,\qquad Q^TQ=I,$$
+where the columns of $Q$ are orthonormal eigenvectors and $\Lambda=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$.
+:::
+
+::: {.proof}
+*Two key steps.* (i) Real eigenvalues: if $Ax=\lambda x$ with $x\neq0$ possibly complex, then $\bar x^TAx=\lambda\,\bar x^Tx$. The left side equals its own conjugate because $A$ is real symmetric, so it is real, and $\bar x^Tx>0$, so $\lambda$ is real. (ii) Orthogonality: if $Ax=\lambda x$, $Ay=\mu y$ and $\lambda\ne\mu$, then $\lambda\,y^Tx=y^TAx=(Ay)^Tx=\mu\,y^Tx$, so $(\lambda-\mu)y^Tx=0$ and $y^Tx=0$. (The existence of a full orthonormal set when eigenvalues repeat needs one more argument, which we skip.)
+:::
+
+## Why it is useful
+
+- **Powers:** $A^k=Q\Lambda^kQ^T$, so powers cost nothing once you have the decomposition.
+- **Definiteness:** $A$ is positive definite exactly when all $\lambda_i>0$. Covariance matrices are symmetric with $\lambda_i\ge0$.
+- **Quadratic forms:** $x^TAx=\sum\lambda_i(q_i^Tx)^2$, which is the engine behind PCA.
+
+::: {#exm-spectral2}
+## A 2×2 by hand
+$A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$. Then $\lambda^2-4\lambda+3=0$ gives $\lambda=3,1$. For $\lambda=3$, $(A-3I)v=0$ gives $v=\tfrac1{\sqrt2}(1,1)$. For $\lambda=1$, $v=\tfrac1{\sqrt2}(1,-1)$. So
+$$A=3\cdot\tfrac12\begin{bmatrix}1&1\\1&1\end{bmatrix}+1\cdot\tfrac12\begin{bmatrix}1&-1\\-1&1\end{bmatrix}.$$
+:::
+
+```{python}
+import numpy as np
+np.set_printoptions(precision=4, suppress=True)
+A = np.array([[2.,1.],[1.,2.]])
+lam, Q = np.linalg.eigh(A)           # eigh: for symmetric matrices, ascending eigenvalues
+print("eigenvalues:", lam); print(Q)
+print("A = Q L Q^T:", np.allclose(Q @ np.diag(lam) @ Q.T, A))
+print("A^10 two ways:", np.allclose(np.linalg.matrix_power(A,10), Q @ np.diag(lam**10) @ Q.T))
+# sum of rank-one pieces
+S = sum(l * np.outer(q, q) for l, q in zip(lam, Q.T)); print("sum of l*q q^T equals A:", np.allclose(S, A))
+```
+
+::: {#exm-spectral3}
+## A 3×3
+$A=\begin{bmatrix}2&0&0\\0&3&4\\0&4&9\end{bmatrix}$ is block diagonal. The 1×1 block gives $\lambda=2$. The block $\begin{bmatrix}3&4\\4&9\end{bmatrix}$ has trace 12 and determinant 11, so $\lambda=11,1$. All eigenvalues are positive, so $A$ is positive definite.
+:::
+
+```{python}
+B = np.array([[2,0,0],[0,3,4],[0,4,9.]])
+print(np.linalg.eigvalsh(B))
+```
+
+::: {.callout-note .facilitator}
+## Facilitator note
+Use `eigh` (symmetric) rather than `eig` in teaching code: it returns real, sorted, orthonormal results. Students who use `eig` on a symmetric matrix get correct but unsorted output and ask why the order differs. Spectral decomposition applies only to symmetric (more generally normal) matrices; for a rectangular matrix, go to the SVD.
+:::
+
+## Exercises
+
+::: {#exr-spec}
+Find the spectral decomposition of $\begin{bmatrix}5&2\\2&2\end{bmatrix}$.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+Trace 7, determinant 6, so $\lambda=6,1$. For $\lambda=6$: $(-1)x+2y=0$ gives $v=\tfrac1{\sqrt5}(2,1)$. For $\lambda=1$: $4x+2y=0$ gives $v=\tfrac1{\sqrt5}(1,-2)$. Then $A=6\,q_1q_1^T+1\,q_2q_2^T$.
+:::
+
+::: {#exr-pd}
+Is $\begin{bmatrix}1&2\\2&1\end{bmatrix}$ positive definite?
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+Eigenvalues are $1\pm2=3,-1$. One is negative, so it is not positive definite.
+:::
+
+::::: {.content-visible when-format="revealjs"}
+## Key takeaways
+
+- $A=Q\Lambda Q^T=\sum_i\lambda_iq_iq_i^T$ for symmetric $A$.
+- Eigenvalues are real and eigenvectors are orthonormal.
+- $A^k=Q\Lambda^kQ^T$, and $A$ is positive definite exactly when all $\lambda_i>0$.
+- Applies to square symmetric matrices; rectangular data need the SVD.
+
+## Check yourself
+
+What are the eigenvalues of $\begin{bmatrix}0&1\\1&0\end{bmatrix}$? Is it positive definite?
+
+::: {.fragment}
+$\lambda=\pm1$, so it is not positive definite.
+:::
+:::::
+

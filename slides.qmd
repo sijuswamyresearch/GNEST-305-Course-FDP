@@ -1,0 +1,20 @@
+---
+title: "Slide decks"
+format: html
+---
+
+One deck per chapter, generated from the same source as the chapter page. Open a deck and use:
+
+- **Arrow keys** to move, **S** for the speaker view (facilitator notes appear there), **B** for the chalkboard, **F** for full screen, **O** for the slide overview, **?** for all shortcuts.
+- Add `?print-pdf` to a deck's address and use the browser's *Print to PDF* to make handouts.
+
+| Day | Deck | Chapter page |
+|---|---|---|
+| 4 | [1 · Data as matrices](01-representation-revealjs.html) | [read](01-representation.qmd) |
+| 4 | [2 · Spectral decomposition](02-spectral-revealjs.html) | [read](02-spectral.qmd) |
+| 4 | [3 · Singular value decomposition](03-svd-revealjs.html) | [read](03-svd.qmd) |
+| 4 | [4 · Principal component analysis](04-pca-revealjs.html) | [read](04-pca.qmd) |
+| 5 | [5 · Probability and Bayes](05-probability-revealjs.html) | [read](05-probability.qmd) |
+| 5 | [6 · Maximum likelihood](06-mle-revealjs.html) | [read](06-mle.qmd) |
+| 5 | [7 · Correlation and regression](07-regression-revealjs.html) | [read](07-regression.qmd) |
+| 5 | [8 · Data science process](08-process-revealjs.html) | [read](08-process.qmd) |

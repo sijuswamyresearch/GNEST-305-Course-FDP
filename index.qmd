@@ -1,0 +1,36 @@
+---
+title: "Mathematics for AI and Data Science"
+format: html
+subtitle: "Faculty development programme, Days 4 and 5 · GNEST305"
+---
+
+This site is a self-contained teaching aid for two modules of **GNEST305 Introduction to Artificial Intelligence and Data Science**: Module 2 (linear algebra, SVD, PCA), Module 3 (probability and statistics) and the data science process from Module 4.
+
+Every topic follows the same five steps, so a faculty member can teach it straight from the page:
+
+1. **First principle**: the idea, motivated before any formula.
+2. **Theorem or definition**: stated precisely, with a short proof where the proof teaches something.
+3. **Worked example**: small enough to do by hand.
+4. **Python**: the same example computed and checked, with the code visible and runnable here.
+5. **Exercises**: with solutions hidden until opened.
+
+## The five threads
+
+| Thread | Idea | Chapters |
+|---|---|---|
+| Representation | Data are matrices; decomposing them reveals structure | 1 to 4 |
+| Uncertainty | Data are random variables; estimate by MLE, update by Bayes | 5, 6 |
+| Relationship | Quantify linear association and model it | 7 |
+| Process | Problem, data, model, evaluation, communication | 8 |
+| Practice | Implement everything in Colab | [Notebooks](notebooks.qmd) |
+
+## How to use this material
+
+- **Teaching:** follow the [session plan](plan.qmd). Boxes marked *Facilitator note* contain timing, board work and common student mistakes.
+- **Hands-on:** open the matching notebook in Colab from the [notebooks page](notebooks.qmd). The notebooks are standalone and need no installation.
+- **Assessment:** the [question bank](questions.qmd) has Part A (3 marks) and Part B (9 marks) style questions with answer keys.
+
+::: {.callout-note}
+## For the course owner
+Edit any `.qmd` file and re-render. Site structure lives in `_quarto.yml`, and the Colab links read your GitHub user and repo name from `_variables.yml`. See the README for the three-step publish process.
+:::

@@ -1,0 +1,7 @@
+/* Light touches only; change the theme in _quarto.yml first. */
+.callout-note.facilitator { border-left-color: #0b5c7a; }
+.theorem, .definition, .example { margin: 1.2rem 0; }
+.theorem { border-left: 3px solid #0b5c7a; padding-left: 1rem; }
+.colab-btn { display: inline-block; padding: .45rem .9rem; border: 1px solid #0b5c7a; border-radius: 4px; text-decoration: none; font-weight: 600; }
+.colab-btn:hover { background: #0b5c7a; color: #fff; }
+table { font-size: .95em; }

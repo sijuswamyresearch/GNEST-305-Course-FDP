@@ -1,0 +1,135 @@
+---
+title: "8 · The data science process"
+format:
+  html: default
+  revealjs:
+    output-file: 08-process-revealjs.html
+---
+
+::::: {.content-visible when-format="revealjs"}
+## Today's question
+
+How do we get from a question to a decision, and avoid fooling ourselves on the way?
+:::::
+
+## First principle
+
+Data science turns a question into a decision using data. The method is a loop, not a line: you will go back when the data surprise you.
+
+| Step | Question | Output |
+|---|---|---|
+| 1 Problem | What decision, what counts as success? | A metric and a baseline to beat |
+| 2 Data | What do we have, is it clean, what is missing? | A tidy table and a summary |
+| 3 Model | Which method fits the question? | A fitted model |
+| 4 Evaluation | How well does it work on data it has not seen? | Test-set metric and diagnostics |
+| 5 Communication | What should the decision-maker do? | A plain-language report |
+
+**Statistics and machine learning.** Statistics asks what we can *infer* about a population and how sure we are (estimates, intervals, tests). Machine learning asks how well we can *predict* on new data. Data science uses both: MLE and regression from Day 5 are statistical models that are also ML models, and PCA from Day 4 is a pre-processing tool.
+
+**Big data** is characterised by volume, velocity and variety. The mathematics is the same, but data may not fit in memory, so storage and distributed computation become part of the process.
+
+## Rules that prevent most failures
+
+- **Always have a baseline.** "Predict the average" tells you whether the model learned anything.
+- **Split before anything that learns from data.** Fitting a scaler or PCA on the full data before splitting is *leakage*: the test set has influenced training.
+- **Choose models with cross-validation on the training set**, then touch the test set once.
+- **Look at residuals**, not only a single score.
+
+## Worked pipeline: diabetes progression
+
+Predict a disease-progression score one year after baseline from 10 baseline measurements (442 patients; the variables in scikit-learn's copy are already centred and scaled).
+
+```{python}
+import numpy as np, pandas as pd, matplotlib.pyplot as plt
+from sklearn.datasets import load_diabetes
+from sklearn.model_selection import train_test_split, cross_val_score
+from sklearn.dummy import DummyRegressor
+from sklearn.linear_model import LinearRegression
+from sklearn.decomposition import PCA
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import mean_squared_error, r2_score
+d = load_diabetes(as_frame=True); df = d.frame
+print(df.shape, "| missing values:", int(df.isna().sum().sum()))
+print(df.corr()["target"].drop("target").sort_values().round(2).to_string())
+```
+
+```{python}
+X, y = d.data, d.target
+Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=.25, random_state=0)
+models = {"baseline (mean)": DummyRegressor(), "linear regression": LinearRegression()}
+for k in [2, 4, 8]:
+    models[f"PCA({k}) + regression"] = make_pipeline(StandardScaler(), PCA(k), LinearRegression())
+cv = {nm: -cross_val_score(m, Xtr, ytr, cv=5, scoring="neg_root_mean_squared_error").mean() for nm, m in models.items()}
+print(pd.Series(cv, name="CV RMSE on training data").round(2).to_string())
+```
+
+Because the scaler and PCA are inside the pipeline, cross-validation refits them inside each fold, so there is no leakage.
+
+```{python}
+#| label: fig-resid
+#| fig-cap: "Residuals of the linear model on the test set should show no pattern."
+best = models["linear regression"].fit(Xtr, ytr); p = best.predict(Xte)
+print(f"test RMSE {mean_squared_error(yte, p)**.5:.1f} | test R^2 {r2_score(yte, p):.2f}")
+plt.scatter(p, yte - p); plt.axhline(0, c="k"); plt.xlabel("predicted"); plt.ylabel("residual"); plt.show()
+print(pd.Series(best.coef_, index=X.columns).round(1).sort_values().to_string())
+```
+
+**Communication, in plain words.** The model explains roughly a third of the variation in progression on unseen patients, with a typical error of about 55 points on a scale of 25 to 346. It beats the baseline, so BMI and blood pressure carry real signal, but it is not accurate enough for individual clinical decisions. Do not read large coefficients on `s1` and `s2` as separate effects: those two variables are strongly correlated, so their individual coefficients are unstable.
+
+::: {.callout-note .facilitator}
+## Facilitator note
+Show the leakage mistake once, deliberately: scale and PCA on all of `X`, then cross-validate, and compare. On this dataset the difference is small, but make the point that it is a procedure error whatever the numbers show. Ask groups to write the one-paragraph report before they see ours.
+:::
+
+## Exercises
+
+::: {#exr-ridge}
+Add `Ridge` regression to the comparison and choose `alpha` by cross-validation.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+```python
+from sklearn.linear_model import RidgeCV
+r = RidgeCV(alphas=np.logspace(-3, 2, 20)).fit(Xtr, ytr)
+print(r.alpha_, mean_squared_error(yte, r.predict(Xte))**.5)
+```
+:::
+
+::: {#exr-classify}
+Apply the five steps to `load_breast_cancer` with `LogisticRegression`. Which metric would you report, and why is accuracy alone not enough?
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+Report a confusion matrix plus recall for the malignant class. A missed cancer is far costlier than a false alarm, so overall accuracy can hide the error that matters.
+:::
+
+::::: {.content-visible when-format="revealjs"}
+## Recap: the five threads
+
+| Thread | Tool | Role in the process |
+|---|---|---|
+| Representation | SVD, PCA | Pre-processing, compression |
+| Uncertainty | Bayes, MLE | Estimating and updating models |
+| Relationship | Correlation, least squares | A first model and a baseline |
+| Process | Split, cross-validate, report | Keeps the result honest |
+| Practice | Colab notebooks | Learning by doing |
+
+## Key takeaways
+
+- Problem, data, model, evaluation, communication, and loop back.
+- Always compare with a naive baseline.
+- Split first; keep preprocessing inside the pipeline to avoid leakage.
+- Choose with cross-validation, touch the test set once, and report in plain words.
+
+## Check yourself
+
+You standardise all the data and then split into train and test. What went wrong?
+
+::: {.fragment}
+Leakage: test-set information influenced the scaler. Split first and fit preprocessing inside a pipeline.
+:::
+:::::
+

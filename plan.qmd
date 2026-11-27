@@ -1,0 +1,39 @@
+---
+title: "Session plan"
+format: html
+---
+
+## Outcomes
+
+By the end of Day 4 and Day 5 a faculty member can:
+
+- explain data as a matrix and a decomposition as a change of viewpoint (CO2);
+- compute and interpret spectral decomposition, SVD and PCA, by hand for 2×2 cases and in Python (CO2);
+- apply Bayes' theorem and maximum likelihood, and explain what each assumes (CO3);
+- fit and interpret a least squares line and a correlation coefficient (CO3);
+- run the data science process on a real dataset, avoiding test-set leakage (CO4).
+
+## Schedule
+
+Timings are suggestions for a 90-minute lecture and a 90-minute lab. Change them to suit your session.
+
+| Day | Session 1 (lecture) | Session 2 (hands-on) |
+|---|---|---|
+| 4 | [1 Representation](01-representation.qmd) (20 min), [2 Spectral](02-spectral.qmd) (25), [3 SVD](03-svd.qmd) (30), [4 PCA](04-pca.qmd) (15 and discussion) | Notebook 1: decomposition and PCA |
+| 5 | [5 Probability and Bayes](05-probability.qmd) (30), [6 MLE](06-mle.qmd) (25), [7 Correlation and regression](07-regression.qmd) (25), [8 Process](08-process.qmd) (10) | Notebooks 2, 3 and 4 |
+
+::: {.callout-note .facilitator}
+## Facilitator note: how the two days connect
+Day 4 ends with PCA, which is an SVD of centred data. Day 5 reuses it: least squares is solved with the SVD, and least squares is itself the MLE under Gaussian noise. Say this out loud at the start of Day 5; it turns eight topics into one story.
+:::
+
+## Suggested teaching method
+
+1. Pose a question first (Why do two positive tests change the answer? Why does a photo compress?).
+2. Derive the idea on the board using the worked example in the chapter.
+3. Run the code live, changing one thing and predicting the result before running.
+4. Hand over to the exercises; solutions are collapsed on purpose.
+
+## Prerequisites
+
+Matrix multiplication, determinants, basic calculus (derivative, partial derivative), and Python with NumPy at the level of arrays and indexing.

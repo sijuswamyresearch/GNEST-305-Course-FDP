@@ -1,0 +1,65 @@
+---
+title: "Question bank"
+format: html
+---
+
+Style follows the course scheme: Part A, 3 marks each; Part B, 9 marks each. Answer keys are collapsed.
+
+## Module 2: matrix decomposition and PCA
+
+**Part A**
+
+1. State the spectral theorem for a real symmetric matrix.
+2. Find the singular values of $\begin{bmatrix}1&2\\2&4\end{bmatrix}$.
+3. What is the relation between the singular values of $X_c$ and the variances along principal components?
+4. Why must features be standardised before PCA if they have different units?
+
+::: {.callout-tip collapse="true"}
+## Answer key
+1. $A=Q\Lambda Q^T$ with real eigenvalues and orthonormal eigenvectors. 2. $\sigma=5$ and $0$ ([exercise](03-svd.qmd)). 3. $\lambda_i=\sigma_i^2/(n-1)$. 4. Otherwise the largest-scale feature dominates the variance and PC1 reflects units.
+:::
+
+**Part B**
+
+5. Find the SVD of $\begin{bmatrix}3&0\\4&5\end{bmatrix}$. Hence write its best rank-1 approximation and the error in Frobenius norm. (9)
+6. Perform PCA by hand on $(1,1),(2,3),(3,2),(4,4)$: covariance, eigenvalues, first component, variance explained, and the 1-D projections. (9)
+
+::: {.callout-tip collapse="true"}
+## Answer key
+5. $\sigma=3\sqrt5,\sqrt5$; $u,v$ as in the chapter solution; $A_1=\sigma_1u_1v_1^T$; error $=\sigma_2=\sqrt5$ (Frobenius error equals the discarded singular value). 6. $S=\frac13\begin{bmatrix}5&4\\4&5\end{bmatrix}$, $\lambda=3,\frac13$, PC1 $=\frac1{\sqrt2}(1,1)$, 90% explained; scores on PC1 for the four points: $-2.12,\ 0,\ 0,\ 2.12$ (centred coordinates $(-3,0,0,3)/\sqrt2$).
+:::
+
+## Module 3: probability and statistics
+
+**Part A**
+
+1. State Bayes' theorem and name each term.
+2. A coin shows 7 heads in 10 tosses. Find the MLE of $p$.
+3. Define Pearson's correlation and give its range.
+4. Why is the MLE of a Gaussian variance biased, and how is it corrected?
+
+::: {.callout-tip collapse="true"}
+## Answer key
+1. Posterior = likelihood × prior / evidence. 2. $0.7$. 3. $r=S_{xy}/\sqrt{S_{xx}S_{yy}}\in[-1,1]$. 4. It divides by $n$ and uses $\bar x$ in place of $\mu$, which underestimates spread; divide by $n-1$.
+:::
+
+**Part B**
+
+5. 1% prevalence, 99% sensitivity, 5% false positives. Find $P(D\mid+)$ and explain the result. Find the probability after a second independent positive test. (9)
+6. Derive the least squares line and fit it to $x=1..5$, $y=(2,4,5,4,5)$. Give $r$ and $R^2$. (9)
+
+::: {.callout-tip collapse="true"}
+## Answer key
+5. $1/6$, then about $0.80$; base-rate explanation. 6. Derivation as in chapter 7; $\hat y=2.2+0.6x$, $r=0.775$, $R^2=0.6$.
+:::
+
+## Module 4: data science
+
+1. (Part A) List the five steps of the data science process.
+2. (Part A) What is data leakage and how is it avoided?
+3. (Part B) Describe how you would build and evaluate a model to predict house prices, covering all five steps. (9)
+
+::: {.callout-tip collapse="true"}
+## Answer key
+1. Problem, data, model, evaluation, communication. 2. Information from the test set influencing training (for example, scaling on all data); split first and keep preprocessing inside a pipeline. 3. Marks for metric and baseline, cleaning and exploration, train/test split, cross-validation, residual check, plain-language report.
+:::

@@ -1,0 +1,25 @@
+---
+title: "Colab notebooks"
+format: html
+---
+
+Four standalone notebooks for the hands-on sessions. They run in Google Colab with no installation, and each ends with exercises.
+
+| Notebook | Session | Chapters | Open |
+|---|---|---|---|
+| 01 Matrix decomposition and PCA | Day 4, hands-on | 1 to 4 | [Open in Colab](https://colab.research.google.com/github/{{< var gh_user >}}/{{< var gh_repo >}}/blob/main/notebooks/01_matrix_decomposition_pca.ipynb){.colab-btn target="_blank"} |
+| 02 Probability, Bayes, MLE | Day 5, hands-on | 5, 6 | [Open in Colab](https://colab.research.google.com/github/{{< var gh_user >}}/{{< var gh_repo >}}/blob/main/notebooks/02_probability_bayes_mle.ipynb){.colab-btn target="_blank"} |
+| 03 Correlation and regression | Day 5, hands-on | 7 | [Open in Colab](https://colab.research.google.com/github/{{< var gh_user >}}/{{< var gh_repo >}}/blob/main/notebooks/03_correlation_regression.ipynb){.colab-btn target="_blank"} |
+| 04 Data science process | Day 5, hands-on | 8 | [Open in Colab](https://colab.research.google.com/github/{{< var gh_user >}}/{{< var gh_repo >}}/blob/main/notebooks/04_data_science_process.ipynb){.colab-btn target="_blank"} |
+
+Download the files: [01](notebooks/01_matrix_decomposition_pca.ipynb), [02](notebooks/02_probability_bayes_mle.ipynb), [03](notebooks/03_correlation_regression.ipynb), [04](notebooks/04_data_science_process.ipynb).
+
+::: {.callout-note}
+The Colab links work after the repository is public on GitHub and `_variables.yml` holds your user and repository name.
+:::
+
+## Suggested lab flow
+
+1. Participants open the notebook and run it top to bottom (10 minutes).
+2. Facilitator pauses at each section; participants change one input and predict the output.
+3. Participants complete the "Your turn" exercises in pairs and compare answers with the chapter solutions.

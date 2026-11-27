@@ -1,0 +1,6 @@
+docs/
+.quarto/
+/.jupyter_cache/
+__pycache__/
+
+/.quarto/

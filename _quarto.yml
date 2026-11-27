@@ -1,0 +1,89 @@
+# Quarto project configuration. Edit this file to change the site structure.
+project:
+  type: website
+  render:
+    - "*.qmd"              # only .qmd pages are rendered; notebooks are copied untouched
+  resources:
+    - "notebooks/*.ipynb"  # keeps the Colab notebooks downloadable from the site
+
+website:
+  title: "Mathematics for AI and Data Science"
+  description: "FDP teaching aid for GNEST305, Days 4 and 5"
+  page-navigation: true
+  back-to-top-navigation: true
+  # repo-url: https://github.com/YOUR-USER/YOUR-REPO     # uncomment to show "Edit this page" links
+  # repo-actions: [edit, issue]
+  navbar:
+    left:
+      - text: "Session plan"
+        href: plan.qmd
+      - text: "Slides"
+        href: slides.qmd
+      - text: "Notebooks"
+        href: notebooks.qmd
+      - text: "Question bank"
+        href: questions.qmd
+      - text: "References"
+        href: references.qmd
+  sidebar:
+    style: docked
+    search: true
+    contents:
+      - index.qmd
+      - plan.qmd
+      - section: "Day 4 · Representation"
+        contents:
+          - 01-representation.qmd
+          - 02-spectral.qmd
+          - 03-svd.qmd
+          - 04-pca.qmd
+      - section: "Day 5 · Uncertainty and relationship"
+        contents:
+          - 05-probability.qmd
+          - 06-mle.qmd
+          - 07-regression.qmd
+          - 08-process.qmd
+      - section: "Resources"
+        contents:
+          - slides.qmd
+          - notebooks.qmd
+          - questions.qmd
+          - references.qmd
+  page-footer: "GNEST305 · Introduction to AI and Data Science · FDP material"
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    css: styles.css
+    toc: true
+    toc-depth: 3
+    code-copy: true
+    code-tools: true
+    smooth-scroll: true
+    fig-align: center
+    callout-appearance: simple
+
+  revealjs:
+    theme: [simple, slides.scss]
+    filters:
+      - at: pre-ast
+        path: slides.lua
+    author: "Faculty development programme · GNEST305"
+    footer: "AI and Data Science FDP"
+    smaller: true
+    scrollable: true        # safety net: an over-full slide scrolls instead of being clipped
+    slide-number: c/t
+    chalkboard: true        # B = chalkboard, C = annotate; handy for derivations
+    hash: true
+    transition: none
+    code-overflow: wrap
+    width: 1280
+    height: 720
+
+execute:
+  echo: true
+  warning: false
+  freeze: auto          # re-run code only for files that changed
+jupyter: python3

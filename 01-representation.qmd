@@ -1,0 +1,123 @@
+---
+title: "1 · Data as matrices"
+format:
+  html: default
+  revealjs:
+    output-file: 01-representation-revealjs.html
+---
+
+::::: {.content-visible when-format="revealjs"}
+## Today's questions
+
+- How do we write a dataset as a matrix?
+- What does a matrix *do* to space?
+- What is an eigenvector, and why do we want one?
+
+## Roadmap: two days, one story
+
+```{mermaid}
+flowchart LR
+  X["Data matrix"] --> S["Spectral decomposition"]
+  S --> V["SVD"]
+  V --> P["PCA"]
+  V --> R["Least squares"]
+  Q["Random variables"] --> M["MLE"]
+  M --> R
+  R --> D["Data science process"]
+  P --> D
+```
+
+::: notes
+Day 4 is the left half (representation), Day 5 the right half (uncertainty, relationship, process). The arrows from SVD to PCA and to least squares are the two links worth stating aloud.
+:::
+:::::
+
+## First principle
+
+A dataset with $n$ samples and $d$ measurements is a table of numbers, so it is a matrix $X\in\mathbb R^{n\times d}$. Rows are samples, columns are features. The same idea covers an image (pixel intensities), a text collection (word counts per document) and a ratings table (users by movies).
+
+A matrix is also a **function**: $x\mapsto Ax$ stretches, rotates and shears space. Decomposing a matrix means rewriting that function as a few simple steps (rotate, scale, rotate). That is what spectral decomposition, SVD and PCA do.
+
+::: {#def-rank}
+## Rank
+The rank of $A$ is the number of linearly independent columns, equivalently the dimension of the column space. A rank-$r$ matrix needs only $r$ directions to describe all its columns.
+:::
+
+::: {#exm-ratings}
+## A small data matrix
+Four students, three test scores:
+
+$$X=\begin{bmatrix}8&6&14\\5&5&11\\9&3&12\\4&7&10\end{bmatrix}$$
+
+Row 1 is student 1. The third score is close to the sum of the first two, but not exactly, so the rank is 3. If it were always exactly the sum, the rank would drop to 2 and one column would be redundant. Real data are rarely exactly low rank, but they are often *nearly* so, and that is what we exploit.
+:::
+
+```{python}
+import numpy as np, matplotlib.pyplot as plt
+np.set_printoptions(precision=4, suppress=True)
+X = np.array([[8,6,14],[5,5,11],[9,3,12],[4,7,10.]])
+print("shape (n, d):", X.shape, "| rank:", np.linalg.matrix_rank(X))
+X_dep = X.copy(); X_dep[:,2] = X[:,0] + X[:,1]
+print("rank when column 3 = col1 + col2:", np.linalg.matrix_rank(X_dep))
+```
+
+## Eigenvectors in one picture
+
+An eigenvector of a square matrix is a direction that the matrix only stretches: $Av=\lambda v$. Eigenvalues solve $\det(A-\lambda I)=0$, and always $\operatorname{tr}A=\sum\lambda_i$ and $\det A=\prod\lambda_i$.
+
+The picture below sends the unit circle through $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$. The circle becomes an ellipse whose axes lie along the eigenvectors, with lengths 3 and 1.
+
+```{python}
+#| label: fig-ellipse
+#| fig-cap: "The unit circle mapped by A becomes an ellipse. Its axes are the eigenvectors, stretched by the eigenvalues 3 and 1."
+A = np.array([[2.,1.],[1.,2.]])
+t = np.linspace(0, 2*np.pi, 200)
+C = np.vstack([np.cos(t), np.sin(t)])
+E = A @ C
+fig, ax = plt.subplots(figsize=(4.5,4.5))
+ax.plot(*C, label="unit circle"); ax.plot(*E, label="image under A")
+ax.set_aspect("equal"); ax.axhline(0,c="k",lw=.5); ax.axvline(0,c="k",lw=.5); ax.legend(); plt.show()
+```
+
+::: {.callout-note .facilitator}
+## Facilitator note
+Ask the room: "Which direction gets stretched most?" before showing the eigenvalues. Then show that the longest axis points along $(1,1)$, with length 3. Common mistake: students think eigenvectors exist only for symmetric matrices. They exist for any square matrix (possibly complex); symmetry is what makes them orthogonal and real (next chapter).
+:::
+
+## Exercises
+
+::: {#exr-eigen}
+Find the eigenvalues of $\begin{bmatrix}4&1\\2&3\end{bmatrix}$ and check them with the trace and determinant.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+$\lambda^2-7\lambda+10=0$, so $\lambda=5,2$. Trace 7 = 5+2 and determinant 10 = 5·2.
+:::
+
+::: {#exr-rank}
+What is the rank of $\begin{bmatrix}1&2&3\\2&4&6\\1&0&1\end{bmatrix}$?
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+Row 2 is twice row 1, and row 3 is not a multiple of row 1, so the rank is 2.
+:::
+
+::::: {.content-visible when-format="revealjs"}
+## Key takeaways
+
+- Data are a matrix: rows are samples, columns are features.
+- A matrix is a linear map; decomposing it means rewriting it as simple steps.
+- Rank counts independent directions. Nearly low rank means redundancy we can exploit.
+- An eigenvector is only stretched: $Av=\lambda v$, with $\operatorname{tr}A=\sum\lambda_i$ and $\det A=\prod\lambda_i$.
+
+## Check yourself
+
+A 3×3 matrix has eigenvalues 2, 5 and 1. What are its trace and determinant?
+
+::: {.fragment}
+Trace 8, determinant 10.
+:::
+:::::
+

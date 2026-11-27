@@ -1,0 +1,18 @@
+---
+title: "References"
+format: html
+---
+
+## Textbooks in the syllabus
+
+1. G. Strang, *Introduction to Linear Algebra*, 6th ed., Wellesley-Cambridge Press, 2023. (Chapters 1 to 4: spectral decomposition, SVD.)
+2. A. Géron, *Hands-on Machine Learning with Scikit-Learn, Keras, and TensorFlow*, 2nd ed., O'Reilly. (Module 1, PCA.)
+3. M. P. Deisenroth, A. A. Faisal, C. S. Ong, *Mathematics for Machine Learning*, Cambridge University Press, 2020.
+4. S. C. Gupta and V. K. Kapoor, *Fundamentals of Mathematical Statistics*, 9th ed., Sultan Chand and Sons, 2020. (Module 3.)
+5. D. Cielen and A. Meysman, *Introducing Data Science*, Simon and Schuster, 2016. (Module 4.)
+
+## Video lectures
+
+- NPTEL course 106106198: <https://archive.nptel.ac.in/courses/106/106/106106198/>
+- MIT 18.06, lecture 29, singular value decomposition: <https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-29-singular-value-decomposition/>
+- MIT 18.650, statistics for applications: <https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/resources/lecture-19-video/>

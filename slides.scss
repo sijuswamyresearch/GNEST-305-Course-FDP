@@ -1,0 +1,12 @@
+/*-- scss:defaults --*/
+$presentation-heading-color: #0b5c7a;
+$presentation-heading-font-weight: 700;
+$presentation-font-size-root: 30px;
+$link-color: #0b5c7a;
+
+/*-- scss:rules --*/
+.reveal h2 { border-bottom: 2px solid #d5dde5; padding-bottom: .15em; }
+.reveal table { font-size: .8em; }
+.reveal .callout { font-size: .9em; }
+.reveal div.sourceCode { font-size: .75em; }
+.reveal .fragment .callout { margin-top: .5em; }

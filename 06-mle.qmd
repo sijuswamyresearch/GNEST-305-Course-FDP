@@ -1,0 +1,137 @@
+---
+title: "6 · Maximum likelihood estimation"
+format:
+  html: default
+  revealjs:
+    output-file: 06-mle-revealjs.html
+---
+
+::::: {.content-visible when-format="revealjs"}
+## Today's question
+
+Given the data, which parameter value would have made them most probable?
+
+## Where you will see it
+
+- **Logistic regression and neural networks** are trained by minimising the negative log-likelihood (cross-entropy).
+- **Gaussian noise** turns least squares into maximum likelihood (chapter 7).
+:::::
+
+## First principle
+
+A model has an unknown parameter $\theta$ (a coin's bias, a mean, a rate). Given data, some values of $\theta$ make the data more probable than others. **Maximum likelihood** picks the value under which the observed data were most probable.
+
+::: {#def-mle}
+## Likelihood and MLE
+For independent observations $x_1,\dots,x_n$ with density or mass function $f(x;\theta)$, the likelihood is $L(\theta)=\prod_if(x_i;\theta)$ and the log-likelihood is $\ell(\theta)=\sum_i\log f(x_i;\theta)$. The MLE is $\hat\theta=\arg\max_\theta\ell(\theta)$.
+:::
+
+Logs turn products into sums and do not change the maximiser, since log is increasing. Note that the likelihood is a function of $\theta$ for fixed data; it is **not** a probability distribution over $\theta$.
+
+**Recipe:** write $\ell(\theta)$, set $\ell'(\theta)=0$, check it is a maximum.
+
+::: {#exm-bern}
+## Bernoulli: $k$ successes in $n$ trials
+$\ell(p)=k\ln p+(n-k)\ln(1-p)$, so $\ell'(p)=\frac kp-\frac{n-k}{1-p}=0$ gives $\hat p=k/n$. For 7 heads in 10 tosses, $\hat p=0.7$.
+:::
+
+::: {#exm-gauss}
+## Gaussian
+For $N(\mu,\sigma^2)$, $\ell=-\frac n2\ln(2\pi\sigma^2)-\frac1{2\sigma^2}\sum(x_i-\mu)^2$. Setting $\partial\ell/\partial\mu=0$ gives $\hat\mu=\bar x$. Setting $\partial\ell/\partial\sigma^2=0$ then gives
+$$\hat\sigma^2=\frac1n\sum(x_i-\bar x)^2.$$
+:::
+
+::: {#thm-bias}
+## The Gaussian variance MLE is biased
+$E[\hat\sigma^2]=\frac{n-1}n\sigma^2$. Dividing by $n-1$ instead of $n$ gives an unbiased estimator. The bias vanishes as $n\to\infty$.
+:::
+
+## General properties (stated, not proved)
+
+Under regularity conditions the MLE is consistent ($\hat\theta\to\theta$ as $n$ grows), asymptotically normal, and asymptotically efficient. It is not always unbiased, and for small samples it can be poor.
+
+```{python}
+import numpy as np, matplotlib.pyplot as plt
+from scipy import stats, optimize
+rng = np.random.default_rng(0)
+k, n = 7, 10
+grid = np.linspace(.01, .99, 197)
+ll = k*np.log(grid) + (n-k)*np.log(1-grid)
+print("grid maximiser:", grid[ll.argmax()], "| analytic k/n:", k/n)
+```
+
+```{python}
+#| label: fig-ll
+#| fig-cap: "Log-likelihood for 7 heads in 10 tosses; the peak is at p = 0.7."
+plt.plot(grid, ll); plt.axvline(k/n, c="k", ls="--"); plt.xlabel("p"); plt.ylabel("log-likelihood"); plt.show()
+```
+
+When no closed form exists, maximise numerically (minimise the negative log-likelihood):
+
+```{python}
+data = rng.normal(5, 2, 200)                      # true mu = 5, sigma = 2
+nll = lambda t: -stats.norm.logpdf(data, t[0], np.exp(t[1])).sum()   # t = (mu, log sigma)
+res = optimize.minimize(nll, [0., 0.])
+print("closed form:", data.mean().round(4), data.std(ddof=0).round(4))
+print("numerical  :", res.x[0].round(4), np.exp(res.x[1]).round(4))
+
+v0 = [rng.normal(0, 2, 5).var(ddof=0) for _ in range(50_000)]
+v1 = [rng.normal(0, 2, 5).var(ddof=1) for _ in range(50_000)]
+print("n=5, true variance 4 | MLE averages", np.mean(v0).round(3), "(theory 3.2) | n-1 version", np.mean(v1).round(3))
+```
+
+## Link to Bayes
+
+If you multiply the likelihood by a prior and maximise, you get the **MAP** estimate. With a flat prior, MAP equals MLE. MLE ignores prior knowledge; that is its strength (no prior needed) and its weakness (with 3 heads in 3 tosses it says $\hat p=1$).
+
+::: {.callout-note .facilitator}
+## Facilitator note
+Ask students to guess the MLE for the coin before deriving it; they always say $k/n$, and the derivation then confirms intuition rather than imposing a formula. Students often write the likelihood as a probability of $\theta$. Correct this explicitly. For the bias result, the simulation is more convincing than the algebra.
+:::
+
+## Exercises
+
+::: {#exr-poisson}
+Find the MLE of $\lambda$ for Poisson data $x_1,\dots,x_n$.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+$\ell=\sum(x_i\ln\lambda-\lambda-\ln x_i!)$, $\ell'=\frac{\sum x_i}\lambda-n=0$, so $\hat\lambda=\bar x$.
+:::
+
+::: {#exr-exp}
+For Exponential data with density $\lambda e^{-\lambda x}$, find $\hat\lambda$.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+$\ell=n\ln\lambda-\lambda\sum x_i$, so $\hat\lambda=n/\sum x_i=1/\bar x$.
+:::
+
+::: {#exr-three}
+You toss a coin 3 times and see 3 heads. What is $\hat p$? Is it a sensible final answer?
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+$\hat p=1$. It is the maximiser, but claiming the coin can never land tails from 3 tosses is unreasonable. A prior (Bayesian estimate) would temper it.
+:::
+
+::::: {.content-visible when-format="revealjs"}
+## Key takeaways
+
+- Likelihood: a function of the parameter, for fixed data.
+- Recipe: write $\ell(\theta)$, set $\ell'(\theta)=0$, check it is a maximum.
+- Bernoulli: $\hat p=k/n$. Gaussian: $\hat\mu=\bar x$, $\hat\sigma^2=\frac1n\sum(x_i-\bar x)^2$.
+- The Gaussian variance MLE is biased by a factor $(n-1)/n$.
+
+## Check yourself
+
+4 heads in 5 tosses. What is the MLE of $p$?
+
+::: {.fragment}
+$\hat p=4/5=0.8$.
+:::
+:::::
+

@@ -1,0 +1,147 @@
+---
+title: "3 · Singular value decomposition"
+format:
+  html: default
+  revealjs:
+    output-file: 03-svd-revealjs.html
+---
+
+::::: {.content-visible when-format="revealjs"}
+## Today's question
+
+A photo of 427 × 640 pixels is 273,280 numbers. Can we describe it with far fewer and still recognise it?
+
+## Where you will see it
+
+- **Image and data compression** (this chapter).
+- **Noise reduction:** drop the small singular values.
+- **Latent semantic analysis** and **recommender systems** use low-rank factors of a large table.
+- **Least squares** via the pseudo-inverse.
+:::::
+
+## First principle
+
+Spectral decomposition needs a square symmetric matrix, and data matrices are rectangular. The trick: $A^TA$ is always square, symmetric and positive semi-definite, so the spectral theorem applies to it. Its eigenvectors $v_i$ are the input directions, $\sigma_i=\sqrt{\lambda_i}$ are the stretch factors, and $u_i=Av_i/\sigma_i$ are the output directions.
+
+::: {#thm-svd}
+## Singular value decomposition
+Every real $m\times n$ matrix can be written $A=U\Sigma V^T$ where $U$ ($m\times m$) and $V$ ($n\times n$) are orthogonal and $\Sigma$ is diagonal with $\sigma_1\ge\sigma_2\ge\dots\ge0$. The number of nonzero $\sigma_i$ is $\operatorname{rank}A$. Equivalently $A=\sum_{i=1}^r\sigma_iu_iv_i^T$.
+:::
+
+::: {.proof}
+*Why the construction works.* Let $A^TAv_j=\lambda_jv_j$ with orthonormal $v_j$ and $\sigma_j=\sqrt{\lambda_j}>0$. Define $u_j=Av_j/\sigma_j$. Then
+$$u_i^Tu_j=\frac{v_i^TA^TAv_j}{\sigma_i\sigma_j}=\frac{\lambda_j\,v_i^Tv_j}{\sigma_i\sigma_j}=\delta_{ij},$$
+so the $u_j$ are orthonormal, and $Av_j=\sigma_ju_j$ for each $j$ is the statement $AV=U\Sigma$.
+:::
+
+::: {#exm-svd}
+## A 2×2 by hand
+$A=\begin{bmatrix}2&2\\-1&1\end{bmatrix}$. $A^TA=\begin{bmatrix}5&3\\3&5\end{bmatrix}$ has $\lambda=8,2$ and $v_1=\tfrac1{\sqrt2}(1,1)$, $v_2=\tfrac1{\sqrt2}(1,-1)$. So $\sigma_1=2\sqrt2$, $u_1=Av_1/\sigma_1=(1,0)$, and $\sigma_2=\sqrt2$, $u_2=(0,-1)$. Check: $\sigma_1\sigma_2=4=|\det A|$.
+:::
+
+```{python}
+import numpy as np, matplotlib.pyplot as plt
+np.set_printoptions(precision=4, suppress=True)
+A = np.array([[2.,2.],[-1.,1.]])
+lam, V = np.linalg.eigh(A.T @ A)
+o = lam.argsort()[::-1]; lam, V = lam[o], V[:, o]
+sigma = np.sqrt(lam); U = (A @ V) / sigma
+print("sigma:", sigma, "| 2*sqrt(2), sqrt(2):", 2*np.sqrt(2), np.sqrt(2))
+print("A = U S V^T:", np.allclose(U @ np.diag(sigma) @ V.T, A))
+print("matches np.linalg.svd:", np.allclose(sigma, np.linalg.svd(A)[1]))
+```
+
+## Relationship to what you already know
+
+- If $A$ is symmetric positive semi-definite, the SVD is the spectral decomposition.
+- If $A$ is symmetric with some negative eigenvalues, $\sigma_i=|\lambda_i|$.
+- $\|A\|_F^2=\sum\sigma_i^2$ and $\operatorname{rank}A$ = number of nonzero $\sigma_i$.
+- The pseudo-inverse is $A^+=V\Sigma^{+}U^T$, which is how least squares is solved ([chapter 7](07-regression.qmd)).
+
+## Low-rank approximation
+
+::: {#thm-eckart}
+## Eckart–Young
+Let $A_k=\sum_{i=1}^k\sigma_iu_iv_i^T$. Among all matrices of rank at most $k$, $A_k$ minimises $\|A-B\|_F$ (and $\|A-B\|_2$), and
+$$\|A-A_k\|_F=\sqrt{\sigma_{k+1}^2+\dots+\sigma_r^2},\qquad \|A-A_k\|_2=\sigma_{k+1}.$$
+:::
+
+Storing $A_k$ needs $k(m+n+1)$ numbers instead of $mn$. This is why a photograph, whose singular values fall off fast, compresses well.
+
+```{python}
+#| label: fig-compress
+#| fig-cap: "Rank-k approximations of a 427 × 640 grayscale image."
+from sklearn.datasets import load_sample_image
+img = load_sample_image("china.jpg").mean(axis=2) / 255.0
+m, n = img.shape
+U, s, Vt = np.linalg.svd(img, full_matrices=False)
+fig, ax = plt.subplots(1, 4, figsize=(12, 3.2))
+ax[0].imshow(img, cmap="gray"); ax[0].set_title("original")
+for a, k in zip(ax[1:], [5, 20, 60]):
+    Ak = (U[:, :k] * s[:k]) @ Vt[:k]
+    a.imshow(Ak, cmap="gray"); a.set_title(f"k={k}, storage {k*(m+n+1)/(m*n):.0%}")
+    print(f"k={k:3d} error {np.linalg.norm(img-Ak,'fro'):.4f}  Eckart-Young {np.sqrt((s[k:]**2).sum()):.4f}")
+for a in ax: a.axis("off")
+plt.show()
+```
+
+```{python}
+#| label: fig-spectrum
+#| fig-cap: "Singular values of the image on a log scale. Fast decay means the image is close to low rank."
+plt.semilogy(s); plt.xlabel("i"); plt.ylabel(r"$\sigma_i$"); plt.show()
+```
+
+::: {.callout-note .facilitator}
+## Facilitator note
+Two mistakes recur. (1) Students compute $U$ from $AA^T$ and $V$ from $A^TA$ independently, and get sign mismatches. Always get $u_i$ from $Av_i/\sigma_i$. (2) Students confuse singular values with eigenvalues: $\sigma_i^2$ are the eigenvalues of $A^TA$. The "rank-$k$ by truncation" idea is the single most important takeaway for PCA next.
+:::
+
+## Exercises
+
+::: {#exr-svd-hand}
+Find the SVD of $A=\begin{bmatrix}3&0\\4&5\end{bmatrix}$.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+$A^TA=\begin{bmatrix}25&20\\20&25\end{bmatrix}$ has $\lambda=45,5$, so $\sigma=3\sqrt5,\sqrt5$ (product 15 = $|\det A|$). $v_1=\tfrac1{\sqrt2}(1,1)$, $v_2=\tfrac1{\sqrt2}(1,-1)$. Then $u_1=Av_1/\sigma_1=\tfrac1{\sqrt{10}}(1,3)$ and $u_2=Av_2/\sigma_2=\tfrac1{\sqrt{10}}(3,-1)$. Check $u_1\cdot u_2=0$.
+:::
+
+::: {#exr-rank1}
+Show that $A=\begin{bmatrix}1&2\\2&4\end{bmatrix}$ has rank 1 and find its only nonzero singular value.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+Row 2 is twice row 1. $A^TA=\begin{bmatrix}5&10\\10&20\end{bmatrix}$ has trace 25 and determinant 0, so $\lambda=25,0$ and $\sigma_1=5$. Check: $\|A\|_F^2=1+4+4+16=25=\sigma_1^2$.
+:::
+
+::: {#exr-image}
+In the image example, find the smallest $k$ so that $\sum_{i\le k}\sigma_i^2\ge0.9\sum_i\sigma_i^2$.
+:::
+
+::: {.callout-tip collapse="true"}
+## Solution
+```python
+energy = np.cumsum(s**2) / np.sum(s**2)
+k = int(np.searchsorted(energy, 0.9) + 1)
+```
+:::
+
+::::: {.content-visible when-format="revealjs"}
+## Key takeaways
+
+- $A=U\Sigma V^T=\sum_i\sigma_iu_iv_i^T$ exists for every matrix.
+- $\sigma_i=\sqrt{\lambda_i(A^TA)}$ and $u_i=Av_i/\sigma_i$.
+- Eckart–Young: truncating after $k$ terms is the best rank-$k$ approximation.
+- Rank-$k$ storage is $k(m+n+1)$ numbers instead of $mn$.
+
+## Check yourself
+
+A matrix has singular values $4, 3, 0$. What is its rank, and the Frobenius error of its best rank-1 approximation?
+
+::: {.fragment}
+Rank 2. Error $=\sqrt{3^2+0^2}=3$.
+:::
+:::::
+
