@@ -1,4 +1,3 @@
-# Quarto project configuration. Edit this file to change the site structure.
 project:
   type: website
   render:
@@ -54,7 +53,7 @@ website:
 format:
   html:
     theme:
-      light: cosmo
+      light: yeti
       dark: darkly
     css: styles.css
     toc: true
